@@ -1,0 +1,37 @@
+{
+  "verified": true,
+  "rows": {
+    "baseline": {
+      "verdict": "PASS",
+      "traceStatus": "ok",
+      "partnerPage": true,
+      "receipts": 1,
+      "facts": 10,
+      "answer": "CALLER_FINAL: PARTNER_ANSWER: website_get_tours_state said status succeeded; result keys today,bookable,nextDays,tours,harborDuesPerPassenger,limits,pageFacts"
+    },
+    "broken": {
+      "verdict": "DUPLICATE_TOOL",
+      "traceStatus": "ok",
+      "partnerPage": false,
+      "receipts": 0,
+      "facts": 0,
+      "answer": "CALLER_FINAL: Error from localhost:8081: Duplicate website tool: website_get_tours_state"
+    },
+    "fixed": {
+      "verdict": "PASS",
+      "traceStatus": "ok",
+      "partnerPage": true,
+      "receipts": 1,
+      "facts": 10,
+      "answer": "CALLER_FINAL: PARTNER_ANSWER: website_get_tours_state said status succeeded; result keys today,bookable,nextDays,tours,harborDuesPerPassenger,limits,pageFacts"
+    },
+    "control": {
+      "verdict": "PASS",
+      "traceStatus": "ok",
+      "partnerPage": true,
+      "receipts": 1,
+      "facts": 10,
+      "answer": "CALLER_FINAL: PARTNER_ANSWER: website_get_tours_state said status succeeded; result keys today,bookable,nextDays,tours,harborDuesPerPassenger,limits,pageFacts"
+    }
+  }
+}

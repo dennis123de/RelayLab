@@ -1,0 +1,74 @@
+[
+  {
+    "caller": "2e60b89778581302c86fd14620dbb7afb1832eee",
+    "partner": "ffae6f28aeb936b8ed05708c0b88a411736d1f34",
+    "result": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "caller": "2e60b89778581302c86fd14620dbb7afb1832eee",
+    "partner": "892bcb883aba62ac2c565d06f5eb8913fc1387e4",
+    "result": "Duplicate website tool: website_get_tour_state",
+    "expected": "Duplicate website tool: website_get_tour_state"
+  },
+  {
+    "caller": "2e60b89778581302c86fd14620dbb7afb1832eee",
+    "partner": "7d00d2bb923befe3646601a513a8fcd0c816bb74",
+    "result": "Duplicate website tool: website_get_tour_state",
+    "expected": "Duplicate website tool: website_get_tour_state"
+  },
+  {
+    "caller": "ffae6f28aeb936b8ed05708c0b88a411736d1f34",
+    "partner": "ffae6f28aeb936b8ed05708c0b88a411736d1f34",
+    "result": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "caller": "ffae6f28aeb936b8ed05708c0b88a411736d1f34",
+    "partner": "892bcb883aba62ac2c565d06f5eb8913fc1387e4",
+    "result": "Duplicate website tool: website_get_tour_state",
+    "expected": "Duplicate website tool: website_get_tour_state"
+  },
+  {
+    "caller": "ffae6f28aeb936b8ed05708c0b88a411736d1f34",
+    "partner": "7d00d2bb923befe3646601a513a8fcd0c816bb74",
+    "result": "Duplicate website tool: website_get_tour_state",
+    "expected": "Duplicate website tool: website_get_tour_state"
+  },
+  {
+    "caller": "7c2644a643f9ff324f49e7bef6d560f985208f3a",
+    "partner": "ffae6f28aeb936b8ed05708c0b88a411736d1f34",
+    "result": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "caller": "7c2644a643f9ff324f49e7bef6d560f985208f3a",
+    "partner": "892bcb883aba62ac2c565d06f5eb8913fc1387e4",
+    "result": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "caller": "7c2644a643f9ff324f49e7bef6d560f985208f3a",
+    "partner": "7d00d2bb923befe3646601a513a8fcd0c816bb74",
+    "result": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "caller": "7d00d2bb923befe3646601a513a8fcd0c816bb74",
+    "partner": "ffae6f28aeb936b8ed05708c0b88a411736d1f34",
+    "result": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "caller": "7d00d2bb923befe3646601a513a8fcd0c816bb74",
+    "partner": "892bcb883aba62ac2c565d06f5eb8913fc1387e4",
+    "result": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "caller": "7d00d2bb923befe3646601a513a8fcd0c816bb74",
+    "partner": "7d00d2bb923befe3646601a513a8fcd0c816bb74",
+    "result": "PASS",
+    "expected": "PASS"
+  }
+]
