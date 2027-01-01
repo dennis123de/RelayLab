@@ -6,6 +6,10 @@ import {
   isEligibleForRepairReview,
   renderRepairPanel,
 } from "./repair.js";
+import {
+  buildPrivateDownloads,
+  buildSanitizedReplayReport,
+} from "./autofix/export.mjs";
 const $ = (id) => document.getElementById(id),
   labels = ["Previous", "Update", "Rollback"];
 const short = (i) => cfg.ids[i].slice(0, 7);
@@ -73,6 +77,13 @@ function inspect(i, j, r) {
     btn.onclick = () => openRepairReview();
   }
 }
+function downloadText(filename, content, mime) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([content], { type: mime }));
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+}
 async function openRepairReview() {
   const panel = $("repair");
   maskRepairSecrets = true;
@@ -101,22 +112,48 @@ async function openRepairReview() {
   }
   lastRepairArgs = { previousConfig, updateConfig, allowedActions, catalogComplete };
   const renderCurrent = () => {
-    const heading = renderRepairPanel(
-      panel,
-      buildRepairViewModel({
+    const vm = buildRepairViewModel({
+      report,
+      ...lastRepairArgs,
+      maskSecrets: maskRepairSecrets,
+      isDemo: !current,
+    });
+    const exportSanitized = (kind) => {
+      const sanitized = buildSanitizedReplayReport({
         report,
-        ...lastRepairArgs,
-        maskSecrets: maskRepairSecrets,
+        patchResult: vm.patchResult,
+        retestResult: vm.retestResult,
+        projectionInputs: current?.files || null,
         isDemo: !current,
-      }),
-      {
-        onToggleMask: () => {
-          maskRepairSecrets = !maskRepairSecrets;
-          renderCurrent();
-        },
-        onClose: closeRepairReview,
+      });
+      if (kind === "json") {
+        downloadText("relaylab-replay-report.json", sanitized.jsonText, "application/json");
+      } else {
+        downloadText("relaylab-replay-report.md", sanitized.markdown, "text/markdown");
+      }
+    };
+    const downloadPrivate = async (key) => {
+      const bundle = await buildPrivateDownloads({
+        patchResult: vm.patchResult,
+        retestResult: vm.retestResult,
+      });
+      if (bundle.status === "ready") {
+        const file = bundle[key];
+        downloadText(file.filename, file.content, file.mime);
+      }
+    };
+    const heading = renderRepairPanel(panel, vm, {
+      onToggleMask: () => {
+        maskRepairSecrets = !maskRepairSecrets;
+        renderCurrent();
       },
-    );
+      onClose: closeRepairReview,
+      onDownloadCandidate: () => downloadPrivate("candidate"),
+      onDownloadPatch: () => downloadPrivate("patch"),
+      onDownloadInverse: () => downloadPrivate("inverse"),
+      onExportSanitizedJson: () => exportSanitized("json"),
+      onExportSanitizedMarkdown: () => exportSanitized("md"),
+    });
     return heading;
   };
   renderCurrent().focus();

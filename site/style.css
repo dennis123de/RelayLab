@@ -521,6 +521,13 @@ h2 {
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
+.export-cards {
+  grid-template-columns: repeat(2, 1fr);
+}
+.export-bar {
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
 .repair-card {
   border: 1px solid #aacfff29;
   border-radius: 12px;
@@ -542,7 +549,8 @@ h2 {
   margin-top: 12px;
 }
 @media (max-width: 850px) {
-  .repair-cards {
+  .repair-cards,
+  .export-cards {
     grid-template-columns: 1fr;
   }
   .repair-meta {

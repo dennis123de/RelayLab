@@ -88,6 +88,15 @@ if (existsSync("autofix")) {
     recursive: true,
     filter: (src) => !src.endsWith(".test.mjs"),
   });
+  for (const mod of ["retest.mjs", "export.mjs"]) {
+    const dest = "autofix/" + mod;
+    if (existsSync("dist/site/" + dest)) {
+      put(
+        "site/" + dest,
+        read("site/" + dest).replaceAll("../site/evidence.js", "../evidence.js"),
+      );
+    }
+  }
 }
 for (const d of ["site", "publisher", "caller0", "caller1", "caller2"])
   put(
