@@ -1,0 +1,551 @@
+{
+  "pinnedCallers": [
+    "2e60b89778581302c86fd14620dbb7afb1832eee",
+    "7c2644a643f9ff324f49e7bef6d560f985208f3a",
+    "7d00d2bb923befe3646601a513a8fcd0c816bb74"
+  ],
+  "safeTransforms": {
+    "strip_redundant_website_toolboxes": {
+      "description": "Remove all website_* toolbox declarations and their matching agent tool references, returning the network to automatic website tool registration while preserving non-website release changes.",
+      "provenSafe": true,
+      "assumptions": [
+        "Baseline passes without duplicate registration errors on every pinned runtime.",
+        "Update reproduces a unique 'Duplicate website tool: <name>' error caused by explicit website_* toolbox registration colliding with automatic registration on an older caller.",
+        "The complete allowed action catalog (manifest agentTools and bridge/page actions) is known for the target execution mode (isTop).",
+        "No website_* toolbox declaration is an alias (name !== toolbox), has args.url, or shares ambiguous ownership.",
+        "Every agent in the update network already has the exact same allowed website tool set under explicit registration as it would receive under automatic registration (zero newly exposed actions and zero lost tools).",
+        "All three pinned runtimes pass without changing caller code and produce identical tool tables (names and kinds) to the publisher's intended tool contract on the newest runtime."
+      ]
+    },
+    "remove_colliding_ref": {
+      "description": "Remove only the colliding website_* tool reference from the affected agent while leaving toolbox declarations in config.tools.",
+      "provenSafe": false,
+      "reason": "Newer runtimes check namesWebsiteToolbox(network) globally; leaving any website_* toolbox declaration disables auto-registration and drops the tool."
+    },
+    "remove_colliding_ref_and_decl": {
+      "description": "Remove the colliding website_* tool reference and its declaration while leaving other website_* toolbox declarations.",
+      "provenSafe": false,
+      "reason": "If any other website_* toolbox declaration remains, newer runtimes keep auto-registration disabled and the removed tool is lost (and any other agent referencing it gets a dangling reference)."
+    },
+    "rename_colliding_decl_alias": {
+      "description": "Rename the colliding toolbox declaration name to avoid matching website_<action> while keeping its toolbox field.",
+      "provenSafe": false,
+      "reason": "Older runtimes expose a phantom broken toolbox entry alongside the auto-registered website tool, and newer runtimes expose the action under the renamed alias instead of the expected website_<action> name."
+    }
+  },
+  "conclusion": "No narrow, permission-preserving publisher-side patch exists for Harbor Tours (7d00d2b) across the three pinned runtimes without modifying caller code. Verified rollback (previous.json) passes all three runtimes but does not prove a narrow patch exists. The transform strip_redundant_website_toolboxes is proven safe only for networks where every agent already lists the complete allowed action catalog and no alias/ownership ambiguity exists (demonstrated on the RelayLab single-agent network).",
+  "cases": [
+    {
+      "case": "harbor_tours_single_read_bridge",
+      "status": "unsupported",
+      "reason": "no_safe_minimal_patch",
+      "rollbackPasses": true,
+      "safeTransforms": [],
+      "affectedAgent": "harbor_tours_assistant",
+      "collidingTool": "website_get_tours_state",
+      "failingCallers": [
+        "2e60b89778581302c86fd14620dbb7afb1832eee"
+      ],
+      "sharedByAgents": [
+        "harbor_tours_assistant",
+        "tours_basket"
+      ],
+      "probes": [
+        {
+          "id": "remove_colliding_ref",
+          "safe": false,
+          "blockingReasons": [
+            "alias_or_phantom_tool",
+            "collision_remains",
+            "lost_tools",
+            "newly_exposed_actions"
+          ],
+          "danglingRefs": [],
+          "newlyExposedOnNewest": [],
+          "lostOnNewest": [
+            {
+              "agent": "harbor_tours_assistant",
+              "tools": [
+                "website_get_tours_state"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "remove_colliding_ref_and_decl",
+          "safe": false,
+          "blockingReasons": [
+            "alias_or_phantom_tool",
+            "dangling_reference",
+            "lost_tools",
+            "newly_exposed_actions",
+            "shared_declaration"
+          ],
+          "danglingRefs": [
+            {
+              "agent": "tours_basket",
+              "ref": "website_get_tours_state"
+            }
+          ],
+          "newlyExposedOnNewest": [],
+          "lostOnNewest": [
+            {
+              "agent": "harbor_tours_assistant",
+              "tools": [
+                "website_get_tours_state"
+              ]
+            },
+            {
+              "agent": "tours_basket",
+              "tools": [
+                "website_get_tours_state"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rename_colliding_decl_alias",
+          "safe": false,
+          "blockingReasons": [
+            "alias_or_phantom_tool",
+            "dangling_reference",
+            "lost_tools",
+            "newly_exposed_actions"
+          ],
+          "danglingRefs": [
+            {
+              "agent": "tours_basket",
+              "ref": "website_get_tours_state"
+            }
+          ],
+          "newlyExposedOnNewest": [
+            {
+              "agent": "harbor_tours_assistant",
+              "tools": [
+                "alias_get_tours_state"
+              ]
+            }
+          ],
+          "lostOnNewest": [
+            {
+              "agent": "harbor_tours_assistant",
+              "tools": [
+                "website_get_tours_state"
+              ]
+            },
+            {
+              "agent": "tours_basket",
+              "tools": [
+                "website_get_tours_state"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "strip_redundant_website_toolboxes",
+          "safe": false,
+          "blockingReasons": [
+            "newly_exposed_actions"
+          ],
+          "danglingRefs": [],
+          "newlyExposedOnNewest": [
+            {
+              "agent": "tours_reservations",
+              "tools": [
+                "website_get_tours_state"
+              ]
+            }
+          ],
+          "lostOnNewest": []
+        }
+      ]
+    },
+    {
+      "case": "harbor_tours_upstream_bridge_5_actions",
+      "status": "unsupported",
+      "reason": "no_safe_minimal_patch",
+      "rollbackPasses": true,
+      "safeTransforms": [],
+      "affectedAgent": "harbor_tours_assistant",
+      "collidingTool": "website_get_tours_state",
+      "failingCallers": [
+        "2e60b89778581302c86fd14620dbb7afb1832eee"
+      ],
+      "sharedByAgents": [
+        "harbor_tours_assistant",
+        "tours_basket"
+      ],
+      "probes": [
+        {
+          "id": "remove_colliding_ref",
+          "safe": false,
+          "blockingReasons": [
+            "alias_or_phantom_tool",
+            "collision_remains",
+            "lost_tools",
+            "newly_exposed_actions"
+          ],
+          "danglingRefs": [],
+          "newlyExposedOnNewest": [],
+          "lostOnNewest": [
+            {
+              "agent": "harbor_tours_assistant",
+              "tools": [
+                "website_get_tours_state"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "remove_colliding_ref_and_decl",
+          "safe": false,
+          "blockingReasons": [
+            "alias_or_phantom_tool",
+            "collision_remains",
+            "dangling_reference",
+            "lost_tools",
+            "newly_exposed_actions",
+            "shared_declaration"
+          ],
+          "danglingRefs": [
+            {
+              "agent": "tours_basket",
+              "ref": "website_get_tours_state"
+            }
+          ],
+          "newlyExposedOnNewest": [],
+          "lostOnNewest": [
+            {
+              "agent": "harbor_tours_assistant",
+              "tools": [
+                "website_get_tours_state"
+              ]
+            },
+            {
+              "agent": "tours_basket",
+              "tools": [
+                "website_get_tours_state"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rename_colliding_decl_alias",
+          "safe": false,
+          "blockingReasons": [
+            "alias_or_phantom_tool",
+            "collision_remains",
+            "dangling_reference",
+            "lost_tools",
+            "newly_exposed_actions"
+          ],
+          "danglingRefs": [
+            {
+              "agent": "tours_basket",
+              "ref": "website_get_tours_state"
+            }
+          ],
+          "newlyExposedOnNewest": [
+            {
+              "agent": "harbor_tours_assistant",
+              "tools": [
+                "alias_get_tours_state"
+              ]
+            }
+          ],
+          "lostOnNewest": [
+            {
+              "agent": "harbor_tours_assistant",
+              "tools": [
+                "website_get_tours_state"
+              ]
+            },
+            {
+              "agent": "tours_basket",
+              "tools": [
+                "website_get_tours_state"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "strip_redundant_website_toolboxes",
+          "safe": false,
+          "blockingReasons": [
+            "newly_exposed_actions"
+          ],
+          "danglingRefs": [],
+          "newlyExposedOnNewest": [
+            {
+              "agent": "tours_basket",
+              "tools": [
+                "website_book_departure",
+                "website_cancel_tour_booking",
+                "website_get_good_to_know"
+              ]
+            },
+            {
+              "agent": "tours_reservations",
+              "tools": [
+                "website_book_departure",
+                "website_cancel_tour_booking",
+                "website_find_departures",
+                "website_get_good_to_know",
+                "website_get_tours_state"
+              ]
+            }
+          ],
+          "lostOnNewest": []
+        }
+      ]
+    },
+    {
+      "case": "harbor_tours_local_page_8_actions",
+      "status": "unsupported",
+      "reason": "no_safe_minimal_patch",
+      "rollbackPasses": true,
+      "safeTransforms": [],
+      "affectedAgent": "harbor_tours_assistant",
+      "collidingTool": "website_get_tours_state",
+      "failingCallers": [
+        "2e60b89778581302c86fd14620dbb7afb1832eee"
+      ],
+      "sharedByAgents": [
+        "harbor_tours_assistant",
+        "tours_basket"
+      ],
+      "probes": [
+        {
+          "id": "remove_colliding_ref",
+          "safe": false,
+          "blockingReasons": [
+            "collision_remains",
+            "lost_tools"
+          ],
+          "danglingRefs": [],
+          "newlyExposedOnNewest": [],
+          "lostOnNewest": [
+            {
+              "agent": "harbor_tours_assistant",
+              "tools": [
+                "website_get_tours_state"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "remove_colliding_ref_and_decl",
+          "safe": false,
+          "blockingReasons": [
+            "collision_remains",
+            "dangling_reference",
+            "lost_tools",
+            "shared_declaration"
+          ],
+          "danglingRefs": [
+            {
+              "agent": "tours_basket",
+              "ref": "website_get_tours_state"
+            }
+          ],
+          "newlyExposedOnNewest": [],
+          "lostOnNewest": [
+            {
+              "agent": "harbor_tours_assistant",
+              "tools": [
+                "website_get_tours_state"
+              ]
+            },
+            {
+              "agent": "tours_basket",
+              "tools": [
+                "website_get_tours_state"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rename_colliding_decl_alias",
+          "safe": false,
+          "blockingReasons": [
+            "alias_or_phantom_tool",
+            "collision_remains",
+            "dangling_reference",
+            "lost_tools",
+            "newly_exposed_actions"
+          ],
+          "danglingRefs": [
+            {
+              "agent": "tours_basket",
+              "ref": "website_get_tours_state"
+            }
+          ],
+          "newlyExposedOnNewest": [
+            {
+              "agent": "harbor_tours_assistant",
+              "tools": [
+                "alias_get_tours_state"
+              ]
+            }
+          ],
+          "lostOnNewest": [
+            {
+              "agent": "harbor_tours_assistant",
+              "tools": [
+                "website_get_tours_state"
+              ]
+            },
+            {
+              "agent": "tours_basket",
+              "tools": [
+                "website_get_tours_state"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "strip_redundant_website_toolboxes",
+          "safe": false,
+          "blockingReasons": [
+            "newly_exposed_actions"
+          ],
+          "danglingRefs": [],
+          "newlyExposedOnNewest": [
+            {
+              "agent": "harbor_tours_assistant",
+              "tools": [
+                "website_add_trip_to_basket",
+                "website_cancel_reservation",
+                "website_remove_trip_from_basket",
+                "website_reserve_basket"
+              ]
+            },
+            {
+              "agent": "tours_basket",
+              "tools": [
+                "website_cancel_reservation",
+                "website_get_good_to_know",
+                "website_look_up_reservation"
+              ]
+            },
+            {
+              "agent": "tours_reservations",
+              "tools": [
+                "website_add_trip_to_basket",
+                "website_find_departures",
+                "website_get_good_to_know",
+                "website_get_tours_state",
+                "website_look_up_reservation",
+                "website_remove_trip_from_basket",
+                "website_reserve_basket"
+              ]
+            }
+          ],
+          "lostOnNewest": []
+        }
+      ]
+    },
+    {
+      "case": "harbor_tours_auto_ownership_check",
+      "status": "unsupported",
+      "reason": "ambiguous_ownership",
+      "rollbackPasses": true,
+      "safeTransforms": [],
+      "affectedAgent": null,
+      "collidingTool": null,
+      "failingCallers": [],
+      "sharedByAgents": [],
+      "probes": []
+    },
+    {
+      "case": "relaylab_single_agent_complete_catalog",
+      "status": "repairable",
+      "reason": "proven_safe_transform",
+      "rollbackPasses": true,
+      "safeTransforms": [
+        "strip_redundant_website_toolboxes"
+      ],
+      "affectedAgent": "release_guide",
+      "collidingTool": "website_compare_releases",
+      "failingCallers": [
+        "2e60b89778581302c86fd14620dbb7afb1832eee"
+      ],
+      "sharedByAgents": [
+        "release_guide"
+      ],
+      "probes": [
+        {
+          "id": "remove_colliding_ref",
+          "safe": false,
+          "blockingReasons": [
+            "collision_remains",
+            "lost_tools"
+          ],
+          "danglingRefs": [],
+          "newlyExposedOnNewest": [],
+          "lostOnNewest": [
+            {
+              "agent": "release_guide",
+              "tools": [
+                "website_compare_releases"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "remove_colliding_ref_and_decl",
+          "safe": false,
+          "blockingReasons": [
+            "collision_remains",
+            "lost_tools"
+          ],
+          "danglingRefs": [],
+          "newlyExposedOnNewest": [],
+          "lostOnNewest": [
+            {
+              "agent": "release_guide",
+              "tools": [
+                "website_compare_releases"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rename_colliding_decl_alias",
+          "safe": false,
+          "blockingReasons": [
+            "alias_or_phantom_tool",
+            "collision_remains",
+            "lost_tools",
+            "newly_exposed_actions"
+          ],
+          "danglingRefs": [],
+          "newlyExposedOnNewest": [
+            {
+              "agent": "release_guide",
+              "tools": [
+                "alias_compare_releases"
+              ]
+            }
+          ],
+          "lostOnNewest": [
+            {
+              "agent": "release_guide",
+              "tools": [
+                "website_compare_releases"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "strip_redundant_website_toolboxes",
+          "safe": true,
+          "blockingReasons": [],
+          "danglingRefs": [],
+          "newlyExposedOnNewest": [],
+          "lostOnNewest": []
+        }
+      ]
+    }
+  ]
+}
