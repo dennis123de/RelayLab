@@ -5,3 +5,6 @@ proof/lab/
 *.log
 .env*
 node_modules/
+
+dist/
+proof/local-check.txt

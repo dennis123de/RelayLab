@@ -1,66 +1,61 @@
 # RelayLab
 
-**Will this release break a partner's workflow?**
+**Know which callers your update will leave behind.**
 
-RelayLab is a proposed open-source release testing tool for browser agents. Developers describe a task, run it against two versions of collaborating websites and compare the evidence. A green tool status alone cannot establish that the requested action happened.
+Harbor Tours rebuilds its agent network. Its current browser runtime still returns four tours. A partner running an older copy can’t even load the tool table. Can Harbor Tours restore access without asking the partner to upgrade?
 
-## The prototype
+**Yes, in this reproduction.** Keep the new publisher runtime. Restore the previous network JSON. All three tested callers can read the tours again.
 
-We reproduced [Cognizant issue 245](https://github.com/cognizant-ai-labs/agentic-web/issues/245) using Tidewhistle Guesthouse and Marrow Point Harbor Tours. The guesthouse asks the tours website for its current information. We exercised the real browser runtimes and partner action in headless Chrome with two local HTTP servers and a scripted model router.
+[Browser evidence](proof/frames.json) · [Upstream issue #245](https://github.com/cognizant-ai-labs/agentic-web/issues/245) · [Browser probe](caller.js)
 
-| Caller runtime | Earlier partner network | Rebuilt partner network |
-| --- | --- | --- |
-| November 21 | Pass | Duplicate website tool |
-| Updated | Pass | Pass |
+| Caller runtime | Previous file | Rebuilt file | Publisher restores previous file |
+| --- | --- | --- | --- |
+| `2e60b89` | 4 tours | Duplicate tool | 4 tours |
+| `7c2644a` | 4 tours | 4 tours | 4 tours |
+| `7d00d2b` | 4 tours | 4 tours | 4 tours |
 
-The failed call had a trace status of **ok** but no action receipt. The updated caller restored the read and returned ten page facts. The two individual site checks passed locally with the live provider request skipped.
+![RelayLab release comparison in Chrome](proof/matrix.png)
 
-[Browser comparison](proof/comparison.json) · [Tool registration matrix](proof/results.json) · [Project backlog](https://github.com/dennis123de/RelayLab/issues)
+## Try the release in one minute
 
-## Reproduce on Windows
+1. Select **Run comparison**. Watch the same three callers read the previous network, the rebuild and the restored network.
+2. Select the broken cell. The rebuild explicitly lists `website_get_tours_state`. The oldest runtime also registers it automatically. The duplicate stops tool registration before a read can happen.
+3. Inspect the rollback column. Each fresh read returns four tours and ten page facts. Replay to repeat the experiment.
 
-Use Node 24, Git, tar and Chrome. Run the following from the repository root with loopback ports 8080, 8081, 8791 and 9782 available. Use only synthetic data.
+The publisher runs `7d00d2b` throughout. Rollback reuses the file from `ffae6f2` in a fresh frame. This simulates a release choice without changing a production deployment. A publisher should check that the old file still describes its current actions before restoring it.
 
-```powershell
-cd proof
-git clone --no-checkout https://github.com/cognizant-ai-labs/agentic-web.git upstream
-node reproduce.mjs
-node browser.mjs
+## How it works
+
+A static page opens three sandboxed caller origins. Each pinned runtime builds its tool table and dispatches a read against a fifth origin hosting the Harbor Tours fixture. The parent checks the sender, origin and request ID before accepting evidence. A timeout is inconclusive. The browser performs the work. Playwright only automates verification.
+
+RelayLab exposes the same comparison as a read action to its own release guide. The direct comparison needs no model key. The optional guide uses a visitor-provided key.
+
+## Run locally
+
+Use Node.js 24, Git, tar and Chrome. On other installations set CHROME to the browser executable. From the repository root run
+
+```sh
+npm ci
+git clone --no-checkout https://github.com/cognizant-ai-labs/agentic-web.git proof/upstream
+npm run build
+npm start
 ```
 
-The browser script prints a fresh browser-<timestamp> folder and runs compare.mjs automatically. Inspect comparison.json there. The expected regression is one failed pairing and three successful pairings. The original captured results in this repository are reference evidence.
+Open http://127.0.0.1:4400/ in Chrome. Keep this exact host. The fixtures use localhost on ports 4401–4404 so the app's host cookie stays off fixture requests. Stop the server before running either check.
 
-To repeat the optional standalone checks, extract the official checker first and pass the generated folder name.
-
-```powershell
-git -C upstream archive -o ../lab.tar 7d00d2b conformance skills/agentify-website
-mkdir lab
-tar -xf lab.tar -C lab
-$run = Get-ChildItem -Directory -Filter 'browser-*' | Sort-Object Name -Descending | Select-Object -First 1
-node check-alone.mjs $run.FullName
+```sh
+npm test
+git -C proof/upstream archive -o ../lab.tar 7d00d2b conformance skills/agentify-website
+mkdir proof/lab
+tar -xf proof/lab.tar -C proof/lab
+npm run check
 ```
 
-## Scope and attribution
+The browser test asserts all nine verdicts and successful read counts. The upstream local checker uses a scripted model to exercise the site interface. Run both checks because the checker can restrict cross-origin traffic.
 
-The prototype reuses [Cognizant's Chrome linking harness](https://github.com/cognizant-ai-labs/agentic-web/tree/7d00d2b/tests/linking), selecting its C9 read scenario in an extracted copy. Cognizant supplied the runtime fix. RelayLab orchestrates the version comparisons and independently checks receipts, partner requests and the returned result.
+## Deployment and limits
 
-The prototype is specific to Harbor Tours. It has no general-purpose scenario engine, hosted service or live model evaluation yet. Keep raw traces local. The first milestone is a reusable verifier with three regression cases.
+Set ORIGINS before building to five comma-separated HTTPS origins without trailing slashes. Deploy dist/site, dist/caller0, dist/caller1, dist/caller2 and dist/publisher in that order to separate hosts. Preserve the generated CORS headers and allow framing of the fixtures. Verify the deployed URLs in Chrome and rerun upstream conformance against the public site.
 
-## Roadmap
+These are three official revisions and one controlled read from the [Cognizant Agentic Web examples](https://github.com/cognizant-ai-labs/agentic-web/tree/7d00d2b/examples/harbor_tours_agentified). The results identify runtime compatibility. They cannot identify actual partners, estimate outage prevalence or prove that a booking completed. No third-party sites are scanned.
 
-- Make the Chrome reproduction portable
-- Define the workflow scenario format
-- Build the cross-origin browser runner
-- Verify outcomes independently of agent status
-- Build the release matrix and regression classifier
-- Prove three failure scenarios and their fixes
-- Add failure replay and evidence-based diagnosis
-- Protect test environments and sanitize exports
-- Package a CLI and CI release check
-- Publish a conforming RelayLab agentic website
-- Design the interactive release comparison
-- Export a shareable reproduction report
-- Separate live model evaluations from deterministic replay
-- Deploy and validate the public demo
-- Validate developer usefulness and publish benchmarks
-- Prepare the open-source release and Devpost submission

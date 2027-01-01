@@ -1,0 +1,124 @@
+{
+  "chrome": "159.0.8154.113",
+  "cfg": {
+    "origins": [
+      "http://127.0.0.1:4400",
+      "http://localhost:4401",
+      "http://localhost:4402",
+      "http://localhost:4403",
+      "http://localhost:4404"
+    ],
+    "ids": [
+      "2e60b89778581302c86fd14620dbb7afb1832eee",
+      "7c2644a643f9ff324f49e7bef6d560f985208f3a",
+      "7d00d2bb923befe3646601a513a8fcd0c816bb74"
+    ],
+    "prior": "ffae6f28aeb936b8ed05708c0b88a411736d1f34"
+  },
+  "callers": [
+    "2e60b89778581302c86fd14620dbb7afb1832eee",
+    "7c2644a643f9ff324f49e7bef6d560f985208f3a",
+    "7d00d2bb923befe3646601a513a8fcd0c816bb74"
+  ],
+  "columns": [
+    "Previous",
+    "Rebuilt",
+    "Rollback"
+  ],
+  "runs": [
+    [
+      {
+        "type": "evidence",
+        "id": "1ec9a989-54fa-45ee-9888-f0e857c297da",
+        "explicit": false,
+        "receipt": "succeeded",
+        "facts": 10,
+        "tours": 4,
+        "verdict": "Pass",
+        "step": "Read tours"
+      },
+      {
+        "type": "evidence",
+        "id": "a4837c46-9656-48e5-8d4f-d49ca0208028",
+        "explicit": false,
+        "receipt": "succeeded",
+        "facts": 10,
+        "tours": 4,
+        "verdict": "Pass",
+        "step": "Read tours"
+      },
+      {
+        "type": "evidence",
+        "id": "27d7194b-55ed-4d6d-bd5c-e8e3eff331ca",
+        "explicit": false,
+        "receipt": "succeeded",
+        "facts": 10,
+        "tours": 4,
+        "verdict": "Pass",
+        "step": "Read tours"
+      }
+    ],
+    [
+      {
+        "type": "evidence",
+        "id": "4fe09b07-2dab-4112-88df-3a075f25ee28",
+        "explicit": true,
+        "error": "Duplicate website tool: website_get_tours_state",
+        "verdict": "Breaks",
+        "step": "Tool registration"
+      },
+      {
+        "type": "evidence",
+        "id": "05c72b1e-4d94-4dfe-92e6-965ac5c95f5b",
+        "explicit": true,
+        "receipt": "succeeded",
+        "facts": 10,
+        "tours": 4,
+        "verdict": "Pass",
+        "step": "Read tours"
+      },
+      {
+        "type": "evidence",
+        "id": "c749fc48-5253-48a7-adef-8d3bc5c8bda1",
+        "explicit": true,
+        "receipt": "succeeded",
+        "facts": 10,
+        "tours": 4,
+        "verdict": "Pass",
+        "step": "Read tours"
+      }
+    ],
+    [
+      {
+        "type": "evidence",
+        "id": "69b6f89d-6cae-4c65-b75f-4106e945c85d",
+        "explicit": false,
+        "receipt": "succeeded",
+        "facts": 10,
+        "tours": 4,
+        "verdict": "Pass",
+        "step": "Read tours"
+      },
+      {
+        "type": "evidence",
+        "id": "8eb3822b-98bd-4a97-ae0c-98df89b9be95",
+        "explicit": false,
+        "receipt": "succeeded",
+        "facts": 10,
+        "tours": 4,
+        "verdict": "Pass",
+        "step": "Read tours"
+      },
+      {
+        "type": "evidence",
+        "id": "3fec2bc4-0d9e-4053-81c1-85d70bd5e4ef",
+        "explicit": false,
+        "receipt": "succeeded",
+        "facts": 10,
+        "tours": 4,
+        "verdict": "Pass",
+        "step": "Read tours"
+      }
+    ]
+  ]
+}
