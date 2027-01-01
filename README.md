@@ -71,7 +71,15 @@ The imported check runs the selected agent's website tool references and website
 
 ### End-to-end checks
 
-After building, with ports free, run `npm run workflow` for uploads, invalid JSON, inventory registration, report download, replay, phone layout and a blocked caller. Use `npx playwright-core install ffmpeg` and `npm run record` to regenerate the silent demo. Chrome and the automated test runner are development dependencies only.
+After building, with ports free, run `npm run workflow` for uploads, invalid JSON, inventory registration, report download, replay, phone layout and a blocked caller. Run `node autofix/e2e.mjs` to exercise the AutoFix repair review workflow across Harbor Tours and a synthetic single-agent network. Use `npx playwright-core install ffmpeg` and `npm run record` to regenerate the silent demo. Chrome and the automated test runner are development dependencies only.
+
+## AutoFix repair review (measured outcomes)
+
+Run `node proof/autofix-feasibility.mjs` after building to reproduce the pinned feasibility investigation ([proof/autofix-feasibility.json](proof/autofix-feasibility.json)):
+
+- **Harbor Tours (`7d00d2b`):** **No narrow, permission-preserving publisher-side patch exists** across `2e60b89`, `7c2644a`, and `7d00d2b` without changing caller code. Partial edits drop `website_get_tours_state`, create dangling/alias entries, or expose actions excluded from sub-agents (`tours_reservations` gains 1 tool in the single-read bridge, 5 in the upstream bridge, and 7 in the local page; `harbor_tours_assistant` gains 4 in the local page). RelayLab honestly refuses a patch (`UNSUPPORTED`), disables private patch downloads, separates **requiring a newer caller (not a publisher fix)**, and offers the **verified rollback** (`ffae6f2`) separately with feature-loss disclosure.
+- **Complete-catalog single-agent networks:** Removing redundant `website_*` toolbox declarations (`strip_redundant_website_toolboxes`) **is proven safe** when the complete action catalog is known and every agent already lists all allowed actions (verified on RelayLab's own `relaylab.network.json`). Local RFC 6902 patch generation, inverse restoration, SHA-256 candidate identity verification, exact-candidate retesting, and separated private vs. sanitized exports all run locally in the browser with no automatic deployment.
+- **Post-deployment checks:** Signed-out production Chrome verification and official site/partner re-checks remain to be rerun once the stacked AutoFix PRs are merged and deployed.
 
 ### Prepare a five-host deployment
 
