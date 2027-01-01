@@ -1,13 +1,217 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RelayLab · Release rehearsal</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
-<header><b><i>∷</i> RelayLab</b><a href="#assistant">Ask the agent ↘</a></header>
-<main><small>01 / Harbor Tours &nbsp; · &nbsp; Browser compatibility</small>
-<h1>Know which callers your<br>update will leave behind.</h1>
-<p>Can a guesthouse still retrieve the boat timetable? Test the same read across three pinned runtimes, then reverse the publisher’s change.</p>
-<button id="go">Run comparison →</button> <span id="status" role="status">Runs here in your browser. No key needed.</span>
-<section><h2>Release matrix</h2><div class="scroll"><table><thead><tr><th>Caller runtime</th><th>Previous</th><th>Rebuilt</th><th>Rollback</th></tr></thead><tbody id="matrix"></tbody></table></div>
-<div id="note">Choose a result to inspect its evidence. Each column runs in fresh frames.</div>
-<div id="details"></div></section>
-<details><summary>What changes between releases?</summary><p>The publisher keeps runtime 7d00d2b. The rebuild explicitly lists a tool that the older caller also registers automatically. Rollback serves the previous network JSON again. Only the fixture changes, never a live website.</p><p>The test calls the official tool registry and read bridge directly. It measures compatibility for one action, without an AI model. A timeout cannot establish a regression.</p></details>
-<section id="assistant"><h2>Release guide</h2><p>Optional chat uses your model provider. Your messages and test results can be shared with it. Use only demo data.</p><div id="assistant-status"></div>
-<div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></section>
-<footer>RelayLab &nbsp; / &nbsp; <a href="./agent-manifest.json">Agent manifest</a> · <a href="https://github.com/cognizant-ai-labs/agentic-web/issues/245">Upstream issue #245</a></footer></main><script type="module" src="app.js"></script><script type="module" src="site.js"></script></html>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>RelayLab · Release lab</title
+  ><link rel="icon" href="data:," /><link rel="stylesheet" href="style.css" />
+  <header>
+    <nav>
+      <strong
+        ><svg
+          width="32"
+          height="32"
+          viewBox="0 0 32 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M2 10 16 3 30 10 16 17Z M2 16 16 23 30 16 M2 22 16 29 30 22"
+          /></svg
+        >RelayLab</strong
+      ><a href="#lab">Release lab</a><a href="#guide">How it works</a
+      ><a href="#assistant">AI guide ↗</a>
+    </nav>
+  </header>
+  <main id="lab">
+    <article class="hero glass">
+      <div>
+        <small><i></i> Browser runtime lab</small>
+        <h1>Catch breaking changes<br />before you ship.</h1>
+        <p>
+          Compare a network update across three caller runtimes. Find the first
+          failure and verify a publisher rollback.
+        </p>
+        <div class="bar">
+          <button id="go">▶ &nbsp; Run comparison</button
+          ><button id="import">↑ &nbsp; Import releases</button>
+        </div>
+      </div>
+      <svg
+        class="map"
+        viewBox="0 0 480 310"
+        role="img"
+        aria-label="One publisher connected to three caller runtimes"
+      >
+        <defs>
+          <linearGradient id="plate" x2="1" y2="1">
+            <stop stop-color="#39ffed" stop-opacity=".85" />
+            <stop offset=".5" stop-color="#2782ec" stop-opacity=".54" />
+            <stop offset="1" stop-color="#4541ba" stop-opacity=".86" />
+          </linearGradient>
+          <linearGradient id="rim">
+            <stop stop-color="#26ffd6" />
+            <stop offset=".53" stop-color="#397bda" />
+            <stop offset="1" stop-color="#879fff" />
+          </linearGradient>
+          <g id="layer">
+            <path
+              d="M51 125v12q0 5 8 9l103 52q10 5 20 0l104-52q8-4 8-9v-12"
+              fill="#182f63"
+              stroke="url(#rim)"
+              stroke-width="2"
+            />
+            <path
+              d="M59 117 162 65q10-5 20 0l104 52q16 8 0 16l-104 52q-10 5-20 0L59 133q-16-8 0-16Z"
+              fill="url(#plate)"
+              stroke="#a5faff"
+              stroke-width="1.6"
+            />
+          </g>
+        </defs>
+        <g class="route" id="route0" style="--delay: 0s">
+          <path d="M270 110 H307 Q318 110 330 100 L358 67 H455" />
+          <circle cx="368" cy="67" r="5" />
+          <text x="384" y="55"></text>
+        </g>
+        <g class="route" id="route1" style="--delay: 0.18s">
+          <path d="M270 146 H307 Q318 146 330 154 L358 147 H455" />
+          <circle cx="368" cy="147" r="5" />
+          <text x="384" y="135"></text>
+        </g>
+        <g class="route" id="route2" style="--delay: 0.36s">
+          <path d="M270 182 H307 Q318 182 330 208 L358 227 H455" />
+          <circle cx="368" cy="227" r="5" />
+          <text x="384" y="215"></text>
+        </g>
+        <g class="stack">
+          <use href="#layer" y="62" />
+          <use href="#layer" y="31" />
+          <use href="#layer" />
+          <path
+            d="M122 124 172 99 222 124 172 149Z M152 124 172 114 192 124 172 134Z"
+            fill="#cbffff"
+            fill-rule="evenodd"
+          />
+        </g>
+      </svg>
+    </article>
+    <div class="head">
+      <div>
+        <h2 id="title">Harbor Tours</h2>
+        <p id="status" role="status">
+          Live demo · Read the tour schedule in isolated frames.
+        </p>
+      </div>
+      <div class="bar">
+        <button hidden id="reset">Load demo</button
+        ><button id="export" disabled>↓ &nbsp; Export JSON</button>
+      </div>
+    </div>
+    <div class="grid">
+      <section class="glass">
+        <h3>Compatibility matrix</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Runtime</th>
+              <th>Previous</th>
+              <th>Update</th>
+              <th>Rollback</th>
+            </tr>
+          </thead>
+          <tbody id="matrix"></tbody>
+        </table>
+        <p id="note">Select a result after running the comparison.</p>
+      </section>
+      <section class="glass">
+        <h3>Trace inspector</h3>
+        <div id="details" aria-live="polite">
+          Run a comparison to see where each caller stopped.
+        </div>
+      </section>
+    </div>
+    <details id="guide" class="glass">
+      <summary>How it works</summary>
+      <p>
+        The demo holds the publisher at 7d00d2b. An explicit tool declaration
+        collides with automatic registration on the oldest caller. Rollback
+        restores the previous JSON in fresh frames. No production deployment
+        changes.
+      </p>
+      <p>
+        Import two agent network JSON files to test one website action. RelayLab
+        projects agent tool references and website toolbox declarations into
+        each runtime with a simulated bridge. It assumes the action is allowed
+        and shared. This checks registration only. A timeout means the result is
+        unknown.
+      </p>
+      <a download href="previous.json">Previous example ↓</a> &nbsp;
+      <a download href="update.json">Updated example ↓</a>
+    </details>
+    <section id="assistant" class="glass">
+      <h2>Release guide</h2>
+      <p>
+        Optional AI chat runs the Harbor Tours demo only. Your provider receives
+        your messages and demo results. Never paste secrets.
+      </p>
+      <div id="assistant-status"></div>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+    <footer>
+      RelayLab &nbsp; / &nbsp;
+      <a href="./agent-manifest.json">Agent manifest</a> ·
+      <a href="https://github.com/cognizant-ai-labs/agentic-web/issues/245"
+        >Issue #245 ↗</a
+      >
+    </footer>
+  </main>
+  <dialog>
+    <form id="upload">
+      <h2>Compare your releases</h2>
+      <p>
+        Choose two network JSON files, up to 1 MB each. Only tool names and
+        declarations go to the isolated frames. No code is executed from your
+        files.
+      </p>
+      <label
+        >Previous network<input
+          type="file"
+          required
+          accept=".json"
+          id="before" /></label
+      ><label
+        >Updated network<input type="file" required accept=".json" id="after"
+      /></label>
+      <label
+        >Agent name<input
+          required
+          id="agent"
+          placeholder="harbor_tours_assistant" /></label
+      ><label
+        >Expected website tool<input
+          required
+          id="action"
+          placeholder="website_get_tours_state"
+          pattern="website_[A-Za-z0-9_]+"
+      /></label>
+      <p>Registration only. The action must be shared by your bridge.</p>
+      <p role="alert" id="error"></p>
+      <div class="bar">
+        <button type="button" id="cancel">Cancel</button
+        ><button class="primary">Check registration</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</html>

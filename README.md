@@ -59,3 +59,25 @@ Set ORIGINS before building to five comma-separated HTTPS origins without traili
 
 These are three official revisions and one controlled read from the [Cognizant Agentic Web examples](https://github.com/cognizant-ai-labs/agentic-web/tree/7d00d2b/examples/harbor_tours_agentified). The results identify runtime compatibility. They cannot identify actual partners, estimate outage prevalence or prove that a booking completed. No third-party sites are scanned.
 
+## Check your own releases
+
+Choose **Import releases**, select two Agentic Web network JSON files, then confirm the shared agent name and expected website tool. Use **How it works** to download a sample pair. Select any matrix cell to inspect each stage. **Export JSON** saves the decision, caller SHAs, projected tool names and per-run evidence. Review names before sharing.
+
+The imported check runs the selected agent's website tool references and website toolbox definitions through the three official registries. It supplies one simulated, allowed bridge action. Partner URLs, prompts, secrets, non-website tools and executable implementations are outside the projection. No uploaded action runs. A pass here establishes registration under those assumptions. The live Harbor Tours demo separately verifies a read. A regression requires a passing baseline and a broken update on the same caller.
+
+[Mobile preview](proof/mobile.png) · [Screen recording](proof/walkthrough.mp4) · [Devpost draft](SUBMISSION.md)
+
+### End-to-end checks
+
+After building, with ports free, run `npm run workflow` for uploads, invalid JSON, inventory registration, report download, replay, phone layout and a blocked caller. Use `npx playwright-core install ffmpeg` and `npm run record` to regenerate the silent demo. Chrome and the automated test runner are development dependencies only.
+
+### Prepare a five-host deployment
+
+Use a dedicated host with Docker Compose and DNS for your domain plus caller0, caller1, caller2 and publisher subdomains. Point all five at that host and expose ports 80 and 443. From a clean checkout with the upstream clone, replace the example domain below.
+
+```sh
+node deploy.mjs lab.example.org
+docker compose up -d
+```
+
+Keep the generated dist directory paired with its domain. Run local builds in a different checkout. Caddy serves only the five static directories. Check TLS, then run the demo and official public conformance check before sharing the URL. A local scripted pass does not validate DNS, live model credentials or public conformance.

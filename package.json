@@ -1,12 +1,16 @@
 {
   "devDependencies": {
-    "playwright-core": "^1.66.1"
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3"
   },
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
     "start": "node serve.mjs",
     "test": "node test.mjs",
-    "check": "node check.mjs"
+    "check": "node check.mjs",
+    "workflow": "node workflow.mjs",
+    "record": "node workflow.mjs --record"
   }
 }

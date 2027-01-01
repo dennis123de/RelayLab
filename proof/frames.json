@@ -15,6 +15,8 @@
     ],
     "prior": "ffae6f28aeb936b8ed05708c0b88a411736d1f34"
   },
+  "time": "2027-01-01T12:33:59.439Z",
+  "mode": "Harbor Tours read",
   "callers": [
     "2e60b89778581302c86fd14620dbb7afb1832eee",
     "7c2644a643f9ff324f49e7bef6d560f985208f3a",
@@ -22,14 +24,14 @@
   ],
   "columns": [
     "Previous",
-    "Rebuilt",
+    "Update",
     "Rollback"
   ],
   "runs": [
     [
       {
         "type": "evidence",
-        "id": "1ec9a989-54fa-45ee-9888-f0e857c297da",
+        "id": "5a8eb8ac-e648-40b3-b405-0d91badde480",
         "explicit": false,
         "receipt": "succeeded",
         "facts": 10,
@@ -39,7 +41,7 @@
       },
       {
         "type": "evidence",
-        "id": "a4837c46-9656-48e5-8d4f-d49ca0208028",
+        "id": "edceb04f-1a35-4f65-9819-9e3708645327",
         "explicit": false,
         "receipt": "succeeded",
         "facts": 10,
@@ -49,7 +51,7 @@
       },
       {
         "type": "evidence",
-        "id": "27d7194b-55ed-4d6d-bd5c-e8e3eff331ca",
+        "id": "59216ebc-3d38-4afa-9693-a5bcd5bc1f09",
         "explicit": false,
         "receipt": "succeeded",
         "facts": 10,
@@ -61,7 +63,7 @@
     [
       {
         "type": "evidence",
-        "id": "4fe09b07-2dab-4112-88df-3a075f25ee28",
+        "id": "2f6f7475-f3b2-4ad4-9af3-306fc1a5c703",
         "explicit": true,
         "error": "Duplicate website tool: website_get_tours_state",
         "verdict": "Breaks",
@@ -69,7 +71,7 @@
       },
       {
         "type": "evidence",
-        "id": "05c72b1e-4d94-4dfe-92e6-965ac5c95f5b",
+        "id": "a83d0ca6-9557-4b85-8dd4-2d885b7b0915",
         "explicit": true,
         "receipt": "succeeded",
         "facts": 10,
@@ -79,7 +81,7 @@
       },
       {
         "type": "evidence",
-        "id": "c749fc48-5253-48a7-adef-8d3bc5c8bda1",
+        "id": "9a5f36c2-8031-47c0-a167-d2c3bec0200c",
         "explicit": true,
         "receipt": "succeeded",
         "facts": 10,
@@ -91,7 +93,7 @@
     [
       {
         "type": "evidence",
-        "id": "69b6f89d-6cae-4c65-b75f-4106e945c85d",
+        "id": "3a49ca7c-3886-466d-8f27-876ae2e8ce8d",
         "explicit": false,
         "receipt": "succeeded",
         "facts": 10,
@@ -101,7 +103,7 @@
       },
       {
         "type": "evidence",
-        "id": "8eb3822b-98bd-4a97-ae0c-98df89b9be95",
+        "id": "c62a3794-816a-487d-b875-bd3acb051c65",
         "explicit": false,
         "receipt": "succeeded",
         "facts": 10,
@@ -111,7 +113,7 @@
       },
       {
         "type": "evidence",
-        "id": "3fec2bc4-0d9e-4053-81c1-85d70bd5e4ef",
+        "id": "4669791d-b7d2-48f3-bb6f-33a68563abbd",
         "explicit": false,
         "receipt": "succeeded",
         "facts": 10,
@@ -120,5 +122,9 @@
         "step": "Read tours"
       }
     ]
+  ],
+  "decision": "Hold release · Regression on 2e60b89",
+  "regressions": [
+    "2e60b89778581302c86fd14620dbb7afb1832eee"
   ]
 }
