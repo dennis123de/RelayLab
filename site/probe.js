@@ -12,7 +12,7 @@ export function probe(index, rebuilt, projection) {
     };
     const timer = setTimeout(
       () => done({ verdict: "Inconclusive", error: "Frame timeout" }),
-      6500,
+      18000,
     );
     function listener(e) {
       if (e.origin !== origin || e.source !== frame.contentWindow) return;

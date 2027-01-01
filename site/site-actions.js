@@ -10,6 +10,16 @@ export function registerActions(actions) {
       properties: {},
       additionalProperties: false,
     },
-    execute: () => compare(null),
+    execute: () => {
+      const consent = document.querySelector("#consent");
+      if (!consent.checked)
+        return {
+          status: "permission_required",
+          message:
+            "Ask the visitor to select Allow one comparison in Release guide before retrying. No partner contacted.",
+        };
+      consent.checked = false;
+      return compare(null);
+    },
   });
 }

@@ -1,5 +1,7 @@
 # RelayLab
 
+[Open the public demo](https://relaylab-d123.vercel.app/) · [Production test record](proof/production.md)
+
 **Know which callers your update will leave behind.**
 
 Harbor Tours rebuilds its agent network. Its current browser runtime still returns four tours. A partner running an older copy can’t even load the tool table. Can Harbor Tours restore access without asking the partner to upgrade?
@@ -81,3 +83,4 @@ docker compose up -d
 ```
 
 Keep the generated dist directory paired with its domain. Run local builds in a different checkout. Caddy serves only the five static directories. Check TLS, then run the demo and official public conformance check before sharing the URL. A local scripted pass does not validate DNS, live model credentials or public conformance.
+

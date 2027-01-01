@@ -3,7 +3,10 @@ import { spawn, execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import ffmpeg from "@ffmpeg-installer/ffmpeg";
-const server = spawn(process.execPath, ["serve.mjs"], { stdio: "inherit" });
+const live = process.argv.includes("--production");
+const server = live
+  ? null
+  : spawn(process.execPath, ["serve.mjs"], { stdio: "inherit" });
 const record = process.argv.includes("--record");
 let browser;
 try {
@@ -15,8 +18,10 @@ try {
   });
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
-  p.setDefaultTimeout(35000);
-  await p.goto("http://127.0.0.1:4400/");
+  p.setDefaultTimeout(85000);
+  await p.goto(
+    live ? "https://relaylab-d123.vercel.app/" : "http://127.0.0.1:4400/",
+  );
   const wait = async (ms = 3000) => p.waitForTimeout(record ? ms : 50);
   async function click(s) {
     await p.hover(s);
@@ -27,10 +32,38 @@ try {
     await p.waitForSelector("#export:enabled");
     console.log(await p.innerText("#status"), await p.innerText("#details"));
   }
+  if (live) {
+    await p.waitForSelector("#consent");
+    let partners = 0;
+    p.on("request", (req) => {
+      if (req.url().startsWith("https://relaylab-tours-d123.vercel.app/"))
+        partners++;
+    });
+    const invoke = () =>
+      p.evaluate(async () => {
+        const { registerActions } = await import("/site-actions.js");
+        let entry;
+        registerActions({ register: (a) => (entry = a) });
+        return entry.execute();
+      });
+    assert.equal((await invoke()).status, "permission_required");
+    assert.equal(partners, 0);
+    await p.check("#consent");
+    assert.equal(
+      (await invoke()).runs.flat().filter((r) => r.verdict === "Pass").length,
+      8,
+    );
+    assert.ok(partners > 0);
+    assert.equal((await invoke()).status, "permission_required");
+    await p.evaluate(() => scrollTo(0, 0));
+    console.log("One-use consent passed");
+  }
   await wait();
   await click("#go");
   await result();
   assert.equal(await p.locator(".Breaks:is(button)").count(), 1);
+  assert.equal(await p.locator("button.Pass").count(), 8);
+  if (live) await p.screenshot({ path: "proof/production.png" });
   await wait(5000);
   await click("tr:first-child td:last-child button");
   assert.match(await p.innerText("#details"), /4 tours/);
@@ -110,7 +143,9 @@ try {
     await p.setViewportSize({ width: 375, height: 812 });
     await p.emulateMedia({ reducedMotion: "reduce" });
     await p.evaluate(() => scrollTo(0, 0));
-    await p.screenshot({ path: "proof/mobile.png" });
+    await p.screenshot({
+      path: live ? "proof/mobile-public.png" : "proof/mobile.png",
+    });
     assert.ok(
       await p.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -118,7 +153,12 @@ try {
     );
     await click("#reset");
     await result();
-    await p.route("http://localhost:4401/**", (r) => r.abort());
+    await p.route(
+      live
+        ? "https://relaylab-r1-d123.vercel.app/**"
+        : "http://localhost:4401/**",
+      (r) => r.abort(),
+    );
     await click("#go");
     await result();
     assert.equal(await p.locator("button.Inconclusive").count(), 3);
@@ -128,5 +168,5 @@ try {
   console.log("Browser workflow passed");
 } finally {
   await browser?.close();
-  server.kill();
+  server?.kill();
 }
