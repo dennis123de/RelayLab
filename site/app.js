@@ -1,6 +1,11 @@
 import { aliases, bundle, changes } from "./evidence.js";
 import cfg from "./config.js";
 import { probe } from "./probe.js";
+import {
+  buildRepairViewModel,
+  isEligibleForRepairReview,
+  renderRepairPanel,
+} from "./repair.js";
 const $ = (id) => document.getElementById(id),
   labels = ["Previous", "Update", "Rollback"];
 const short = (i) => cfg.ids[i].slice(0, 7);
@@ -13,7 +18,10 @@ const cells = cfg.ids.map((id, i) => {
 let lastRun = 0;
 let pending,
   current = null,
-  report;
+  report,
+  localConfigs = null,
+  maskRepairSecrets = true,
+  lastRepairArgs = null;
 function inspect(i, j, r) {
   for (const b of document.querySelectorAll("td button"))
     b.setAttribute("aria-pressed", String(cells[i][j].contains(b)));
@@ -58,11 +66,78 @@ function inspect(i, j, r) {
       "p",
       "Explicit and automatic registration collided. Check the rollback column before restoring the previous file.",
     );
+  if (report && isEligibleForRepairReview(report)) {
+    const btn = add("button", "Review repair");
+    btn.id = "review-repair";
+    btn.type = "button";
+    btn.onclick = () => openRepairReview();
+  }
 }
+async function openRepairReview() {
+  const panel = $("repair");
+  maskRepairSecrets = true;
+  renderRepairPanel(
+    panel,
+    buildRepairViewModel({ report, loading: true, isDemo: !current }),
+    { onClose: closeRepairReview },
+  );
+  let previousConfig = localConfigs?.before || null;
+  let updateConfig = localConfigs?.after || null;
+  let allowedActions = null;
+  let catalogComplete = false;
+  if (!current) {
+    try {
+      const [prevRes, updRes] = await Promise.all([
+        fetch("previous.json", { cache: "no-store" }),
+        fetch("update.json", { cache: "no-store" }),
+      ]);
+      if (prevRes.ok && updRes.ok) {
+        previousConfig = await prevRes.json();
+        updateConfig = await updRes.json();
+        allowedActions = ["get_tours_state"];
+        catalogComplete = true;
+      }
+    } catch {}
+  }
+  lastRepairArgs = { previousConfig, updateConfig, allowedActions, catalogComplete };
+  const renderCurrent = () => {
+    const heading = renderRepairPanel(
+      panel,
+      buildRepairViewModel({
+        report,
+        ...lastRepairArgs,
+        maskSecrets: maskRepairSecrets,
+        isDemo: !current,
+      }),
+      {
+        onToggleMask: () => {
+          maskRepairSecrets = !maskRepairSecrets;
+          renderCurrent();
+        },
+        onClose: closeRepairReview,
+      },
+    );
+    return heading;
+  };
+  renderCurrent().focus();
+}
+function closeRepairReview() {
+  $("repair").hidden = true;
+  $("review-repair")?.focus();
+}
+$("repair").addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    e.preventDefault();
+    closeRepairReview();
+  }
+});
 async function run(input) {
   current = input;
   report = null;
+  localConfigs = input?.raw || null;
+  lastRepairArgs = null;
   $("timeline").hidden = true;
+  $("repair").hidden = true;
   $("title").textContent = input
     ? "Registration · " + input.action
     : "Harbor Tours";
@@ -251,6 +326,8 @@ $("upload").onsubmit = async (e) => {
       agent = $("agent").value.trim();
     const files = await Promise.all(
       ["before", "after"].map(async (id) => {
+        const rawText = await $(id).files[0].text();
+        const rawJson = JSON.parse(rawText);
         const tools = await read(id);
         const refs = tools.find((t) => t.name === agent)?.tools;
         if (
@@ -274,14 +351,22 @@ $("upload").onsubmit = async (e) => {
         )
           throw Error("Unsupported tool name. Use simple identifier strings.");
         return {
-          action,
-          defs,
-          refs: refs.filter((ref) => defs.some((t) => t.name === ref)),
+          rawJson,
+          projected: {
+            action,
+            defs,
+            refs: refs.filter((ref) => defs.some((t) => t.name === ref)),
+          },
         };
       }),
     );
     dialog.close();
-    await compare({ agent, action, files: aliases(files) });
+    await compare({
+      agent,
+      action,
+      files: aliases(files.map((f) => f.projected)),
+      raw: { before: files[0].rawJson, after: files[1].rawJson },
+    });
   } catch (err) {
     $("error").textContent =
       err instanceof SyntaxError

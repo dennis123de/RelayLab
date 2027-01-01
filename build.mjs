@@ -83,6 +83,12 @@ put(
 extract(current, "site/runtime", rt);
 put("site/config.js", config);
 if (existsSync("site")) cpSync("site", "dist/site", { recursive: true });
+if (existsSync("autofix")) {
+  cpSync("autofix", "dist/site/autofix", {
+    recursive: true,
+    filter: (src) => !src.endsWith(".test.mjs"),
+  });
+}
 for (const d of ["site", "publisher", "caller0", "caller1", "caller2"])
   put(
     d + "/_headers",
