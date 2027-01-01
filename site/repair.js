@@ -3,6 +3,10 @@
 
 import { inspectNetwork, isWebsiteToolboxSpec } from "./autofix/feasibility.mjs";
 import { generateLocalPatch } from "./autofix/patch.mjs";
+import {
+  PRIVATE_DOWNLOAD_WARNING,
+  canDownloadPrivateArtifacts,
+} from "./autofix/export.mjs";
 
 const SENSITIVE_KEY_RE =
   /(?:secret|token|password|passwd|api[_-]?key|auth(?:orization)?|cookie|session|credential|private[_-]?key|bearer)/i;
@@ -295,7 +299,16 @@ function el(tag, text, cls) {
 export function renderRepairPanel(
   container,
   vm,
-  { onToggleMask, onClose } = {},
+  {
+    onToggleMask,
+    onClose,
+    onDownloadCandidate,
+    onDownloadPatch,
+    onDownloadInverse,
+    onExportSanitizedJson,
+    onExportSanitizedMarkdown,
+    isStale = false,
+  } = {},
 ) {
   container.hidden = false;
   container.setAttribute("role", "region");
@@ -425,5 +438,68 @@ export function renderRepairPanel(
   cards.append(upCard);
 
   container.append(cards);
+
+  // Separate private local downloads from shareable sanitized evidence
+  const downloadGate = canDownloadPrivateArtifacts({
+    patchResult: vm.patchResult,
+    retestResult: vm.retestResult,
+    isStale,
+  });
+  container.append(el("h4", "Exports"));
+  const exportGrid = el("div", undefined, "repair-cards export-cards");
+
+  const privCard = el("article", undefined, "repair-card");
+  privCard.append(
+    el("strong", "Private local downloads"),
+    el("p", PRIVATE_DOWNLOAD_WARNING, "repair-note"),
+  );
+  const privBar = el("div", undefined, "bar export-bar");
+  const candBtn = el("button", "Download tested JSON");
+  candBtn.type = "button";
+  candBtn.disabled = !downloadGate.allowed || !onDownloadCandidate;
+  if (onDownloadCandidate) candBtn.onclick = onDownloadCandidate;
+  const patchBtn = el("button", "Download RFC 6902 patch");
+  patchBtn.type = "button";
+  patchBtn.disabled = !downloadGate.allowed || !onDownloadPatch;
+  if (onDownloadPatch) patchBtn.onclick = onDownloadPatch;
+  const invBtn = el("button", "Download restore patch");
+  invBtn.type = "button";
+  invBtn.disabled = !downloadGate.allowed || !onDownloadInverse;
+  if (onDownloadInverse) invBtn.onclick = onDownloadInverse;
+  privBar.append(candBtn, patchBtn, invBtn);
+  privCard.append(privBar);
+  if (!downloadGate.allowed) {
+    privCard.append(
+      el(
+        "p",
+        `Downloads disabled (${downloadGate.reason.replaceAll("_", " ")}).`,
+        "repair-note",
+      ),
+    );
+  }
+
+  const shareCard = el("article", undefined, "repair-card");
+  shareCard.append(
+    el("strong", "Shareable sanitized evidence"),
+    el(
+      "p",
+      "Excludes raw diffs, credentials, paths, private messages, and original tool names. Safe for issue reports and clean replays.",
+      "repair-note",
+    ),
+  );
+  const shareBar = el("div", undefined, "bar export-bar");
+  const jsonBtn = el("button", "Export sanitized JSON");
+  jsonBtn.type = "button";
+  jsonBtn.disabled = !onExportSanitizedJson;
+  if (onExportSanitizedJson) jsonBtn.onclick = onExportSanitizedJson;
+  const mdBtn = el("button", "Export sanitized Markdown");
+  mdBtn.type = "button";
+  mdBtn.disabled = !onExportSanitizedMarkdown;
+  if (onExportSanitizedMarkdown) mdBtn.onclick = onExportSanitizedMarkdown;
+  shareBar.append(jsonBtn, mdBtn);
+  shareCard.append(shareBar);
+
+  exportGrid.append(privCard, shareCard);
+  container.append(exportGrid);
   return h;
 }
