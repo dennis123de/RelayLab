@@ -1,3 +1,4 @@
+import { assess } from "./evidence.js";
 import cfg from "./config.js";
 import { ActionRegistry } from "./runtime/actions.js";
 import { registerRemoteActions } from "./runtime/action-transport.js";
@@ -20,6 +21,10 @@ addEventListener("message", async (e) => {
   let step = "Network",
     result = { type: "evidence", id: e.data.id };
   try {
+    const advance = (next) => {
+      parent.postMessage({ type: "event", id: e.data.id, step }, host);
+      step = next;
+    };
     if (e.data.projection) {
       step = "Tool registration";
       result.explicit = e.data.projection.refs.includes(
@@ -39,7 +44,7 @@ addEventListener("message", async (e) => {
       actions = new ActionRegistry();
     const spec = network.getAgentSpec("harbor_tours_assistant");
     result.explicit = spec.tools.includes("website_get_tours_state");
-    step = "Bridge";
+    advance("Bridge");
     await registerRemoteActions(actions, { base, network: name }, manifest);
     const ctx = {
       manifest,
@@ -51,19 +56,32 @@ addEventListener("message", async (e) => {
       slyData: {},
       trace: { note() {} },
     };
-    step = "Tool registration";
+    advance("Tool registration");
     const { toolByName } = await buildToolTable(ctx, spec, [], null);
     const entry = toolByName.get("website_get_tours_state");
     if (entry?.kind !== "website") throw Error("Read tool unavailable");
-    step = "Read tours";
+    advance("Read tours");
     const receipt = await dispatchToolCall(ctx, entry, {}, null, []);
     result.receipt = receipt.status;
+    result.action =
+      receipt.action === entry.ref ? "get_tours_state" : "unexpected";
+    result.fields = {};
+    for (const key of ["tours", "pageFacts"])
+      if (receipt.result?.[key] && typeof receipt.result[key] === "object")
+        result.fields[key] = Object.keys(receipt.result[key]).length;
     result.facts = Object.keys(receipt.result?.pageFacts || {}).length;
     result.tours = Object.keys(receipt.result?.tours || {}).length;
-    result.verdict =
-      receipt.status === "succeeded" && result.facts > 0 && result.tours > 0
-        ? "Pass"
-        : "Incomplete";
+    for (const field of ["tours", "pageFacts"]) {
+      const outcome = assess(
+        { action: "get_tours_state", expect: { field, minimum: 1 } },
+        result,
+      );
+      Object.assign(result, outcome);
+      if (outcome.verdict !== "Pass") {
+        result.error = outcome.reason;
+        break;
+      }
+    }
   } catch (err) {
     result.error = err.message;
     result.verdict =

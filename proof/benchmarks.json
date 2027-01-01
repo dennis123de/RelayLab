@@ -1,0 +1,1402 @@
+[
+  {
+    "version": 1,
+    "scenario": {
+      "version": 1,
+      "site": "harbor",
+      "action": "get_tours_state",
+      "consent": true,
+      "callers": [
+        "2e60b89",
+        "7c2644a",
+        "7d00d2b"
+      ],
+      "releases": {
+        "previous": "previous",
+        "update": "rebuilt",
+        "rollback": "previous"
+      },
+      "expect": {
+        "field": "tours",
+        "minimum": 1,
+        "stateChange": false
+      }
+    },
+    "mode": "Harbor Tours read",
+    "callers": [
+      "2e60b89778581302c86fd14620dbb7afb1832eee",
+      "7c2644a643f9ff324f49e7bef6d560f985208f3a",
+      "7d00d2bb923befe3646601a513a8fcd0c816bb74"
+    ],
+    "columns": [
+      "previous",
+      "update",
+      "rollback"
+    ],
+    "runs": [
+      [
+        {
+          "type": "evidence",
+          "explicit": false,
+          "receipt": "succeeded",
+          "action": "get_tours_state",
+          "fields": {
+            "tours": 4,
+            "pageFacts": 10
+          },
+          "facts": 10,
+          "tours": 4,
+          "verdict": "Pass",
+          "reason": "Verified",
+          "step": "Read tours",
+          "events": [
+            {
+              "step": "Network",
+              "ms": 213
+            },
+            {
+              "step": "Bridge",
+              "ms": 287
+            },
+            {
+              "step": "Tool registration",
+              "ms": 287
+            },
+            {
+              "step": "Read tours",
+              "ms": 349
+            }
+          ],
+          "elapsedMs": 369,
+          "at": 1798809293345,
+          "requests": [
+            {
+              "at": 1798809293466,
+              "origin": 0,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809293470,
+              "origin": 0,
+              "resource": "relaylab.network.json"
+            },
+            {
+              "at": 1798809293476,
+              "origin": 0,
+              "resource": "links.json"
+            },
+            {
+              "at": 1798809293563,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809293566,
+              "origin": 4,
+              "resource": "previous.json"
+            },
+            {
+              "at": 1798809293602,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809293674,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            }
+          ]
+        },
+        {
+          "type": "evidence",
+          "explicit": false,
+          "receipt": "succeeded",
+          "action": "get_tours_state",
+          "fields": {
+            "tours": 4,
+            "pageFacts": 10
+          },
+          "facts": 10,
+          "tours": 4,
+          "verdict": "Pass",
+          "reason": "Verified",
+          "step": "Read tours",
+          "events": [
+            {
+              "step": "Network",
+              "ms": 80
+            },
+            {
+              "step": "Bridge",
+              "ms": 126
+            },
+            {
+              "step": "Tool registration",
+              "ms": 126
+            },
+            {
+              "step": "Read tours",
+              "ms": 177
+            }
+          ],
+          "elapsedMs": 181,
+          "at": 1798809293714,
+          "requests": [
+            {
+              "at": 1798809293784,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809293788,
+              "origin": 4,
+              "resource": "previous.json"
+            },
+            {
+              "at": 1798809293817,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809293865,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            }
+          ]
+        },
+        {
+          "type": "evidence",
+          "explicit": false,
+          "receipt": "succeeded",
+          "action": "get_tours_state",
+          "fields": {
+            "tours": 4,
+            "pageFacts": 10
+          },
+          "facts": 10,
+          "tours": 4,
+          "verdict": "Pass",
+          "reason": "Verified",
+          "step": "Read tours",
+          "events": [
+            {
+              "step": "Network",
+              "ms": 54
+            },
+            {
+              "step": "Bridge",
+              "ms": 99
+            },
+            {
+              "step": "Tool registration",
+              "ms": 99
+            },
+            {
+              "step": "Read tours",
+              "ms": 146
+            }
+          ],
+          "elapsedMs": 151,
+          "at": 1798809293895,
+          "requests": [
+            {
+              "at": 1798809293941,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809293943,
+              "origin": 4,
+              "resource": "previous.json"
+            },
+            {
+              "at": 1798809293972,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809294019,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "type": "evidence",
+          "explicit": true,
+          "verdict": "Breaks",
+          "step": "Tool registration",
+          "events": [
+            {
+              "step": "Network",
+              "ms": 48
+            },
+            {
+              "step": "Bridge",
+              "ms": 95
+            },
+            {
+              "step": "Tool registration",
+              "ms": 95
+            }
+          ],
+          "elapsedMs": 98,
+          "reason": "Duplicate website tool",
+          "at": 1798809294046,
+          "requests": [
+            {
+              "at": 1798809294086,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809294089,
+              "origin": 4,
+              "resource": "marrow_point_harbor_tours.network.json"
+            },
+            {
+              "at": 1798809294118,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            }
+          ]
+        },
+        {
+          "type": "evidence",
+          "explicit": true,
+          "receipt": "succeeded",
+          "action": "get_tours_state",
+          "fields": {
+            "tours": 4,
+            "pageFacts": 10
+          },
+          "facts": 10,
+          "tours": 4,
+          "verdict": "Pass",
+          "reason": "Verified",
+          "step": "Read tours",
+          "events": [
+            {
+              "step": "Network",
+              "ms": 50
+            },
+            {
+              "step": "Bridge",
+              "ms": 93
+            },
+            {
+              "step": "Tool registration",
+              "ms": 93
+            },
+            {
+              "step": "Read tours",
+              "ms": 140
+            }
+          ],
+          "elapsedMs": 143,
+          "at": 1798809294144,
+          "requests": [
+            {
+              "at": 1798809294186,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809294188,
+              "origin": 4,
+              "resource": "marrow_point_harbor_tours.network.json"
+            },
+            {
+              "at": 1798809294216,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809294260,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            }
+          ]
+        },
+        {
+          "type": "evidence",
+          "explicit": true,
+          "receipt": "succeeded",
+          "action": "get_tours_state",
+          "fields": {
+            "tours": 4,
+            "pageFacts": 10
+          },
+          "facts": 10,
+          "tours": 4,
+          "verdict": "Pass",
+          "reason": "Verified",
+          "step": "Read tours",
+          "events": [
+            {
+              "step": "Network",
+              "ms": 50
+            },
+            {
+              "step": "Bridge",
+              "ms": 101
+            },
+            {
+              "step": "Tool registration",
+              "ms": 102
+            },
+            {
+              "step": "Read tours",
+              "ms": 153
+            }
+          ],
+          "elapsedMs": 156,
+          "at": 1798809294287,
+          "requests": [
+            {
+              "at": 1798809294329,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809294332,
+              "origin": 4,
+              "resource": "marrow_point_harbor_tours.network.json"
+            },
+            {
+              "at": 1798809294362,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809294413,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "type": "evidence",
+          "explicit": false,
+          "receipt": "succeeded",
+          "action": "get_tours_state",
+          "fields": {
+            "tours": 4,
+            "pageFacts": 10
+          },
+          "facts": 10,
+          "tours": 4,
+          "verdict": "Pass",
+          "reason": "Verified",
+          "step": "Read tours",
+          "events": [
+            {
+              "step": "Network",
+              "ms": 51
+            },
+            {
+              "step": "Bridge",
+              "ms": 103
+            },
+            {
+              "step": "Tool registration",
+              "ms": 103
+            },
+            {
+              "step": "Read tours",
+              "ms": 156
+            }
+          ],
+          "elapsedMs": 160,
+          "at": 1798809294443,
+          "requests": [
+            {
+              "at": 1798809294484,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809294488,
+              "origin": 4,
+              "resource": "previous.json"
+            },
+            {
+              "at": 1798809294521,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809294572,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            }
+          ]
+        },
+        {
+          "type": "evidence",
+          "explicit": false,
+          "receipt": "succeeded",
+          "action": "get_tours_state",
+          "fields": {
+            "tours": 4,
+            "pageFacts": 10
+          },
+          "facts": 10,
+          "tours": 4,
+          "verdict": "Pass",
+          "reason": "Verified",
+          "step": "Read tours",
+          "events": [
+            {
+              "step": "Network",
+              "ms": 55
+            },
+            {
+              "step": "Bridge",
+              "ms": 112
+            },
+            {
+              "step": "Tool registration",
+              "ms": 112
+            },
+            {
+              "step": "Read tours",
+              "ms": 172
+            }
+          ],
+          "elapsedMs": 176,
+          "at": 1798809294603,
+          "requests": [
+            {
+              "at": 1798809294650,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809294653,
+              "origin": 4,
+              "resource": "previous.json"
+            },
+            {
+              "at": 1798809294685,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809294742,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            }
+          ]
+        },
+        {
+          "type": "evidence",
+          "explicit": false,
+          "receipt": "succeeded",
+          "action": "get_tours_state",
+          "fields": {
+            "tours": 4,
+            "pageFacts": 10
+          },
+          "facts": 10,
+          "tours": 4,
+          "verdict": "Pass",
+          "reason": "Verified",
+          "step": "Read tours",
+          "events": [
+            {
+              "step": "Network",
+              "ms": 57
+            },
+            {
+              "step": "Bridge",
+              "ms": 110
+            },
+            {
+              "step": "Tool registration",
+              "ms": 110
+            },
+            {
+              "step": "Read tours",
+              "ms": 167
+            }
+          ],
+          "elapsedMs": 171,
+          "at": 1798809294779,
+          "requests": [
+            {
+              "at": 1798809294827,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809294831,
+              "origin": 4,
+              "resource": "previous.json"
+            },
+            {
+              "at": 1798809294864,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809294917,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            }
+          ]
+        }
+      ]
+    ],
+    "environment": {
+      "chrome": "159.0.8154.113",
+      "node": "v24.13.0",
+      "platform": "win32"
+    },
+    "elapsedMs": 2317,
+    "changes": [
+      {
+        "caller": "2e60b89778581302c86fd14620dbb7afb1832eee",
+        "update": "Newly broken",
+        "rollback": "Recovered",
+        "firstDifference": "Tool registration"
+      },
+      {
+        "caller": "7c2644a643f9ff324f49e7bef6d560f985208f3a",
+        "update": "Unchanged",
+        "rollback": "Unchanged",
+        "firstDifference": null
+      },
+      {
+        "caller": "7d00d2bb923befe3646601a513a8fcd0c816bb74",
+        "update": "Unchanged",
+        "rollback": "Unchanged",
+        "firstDifference": null
+      }
+    ],
+    "markdown": "# RelayLab release check\n\nHarbor Tours read\n\n| Caller | Previous | Update | Rollback | Change | Recovery |\n|---|---|---|---|---|---|\n| 2e60b89 | Pass | Breaks | Pass | Newly broken | Recovered |\n| 7c2644a | Pass | Pass | Pass | Unchanged | Unchanged |\n| 7d00d2b | Pass | Pass | Pass | Unchanged | Unchanged |\n\nReplay from a built checkout with `node cli.mjs replay relaylab-report.json`.",
+    "exitCode": 1
+  },
+  {
+    "version": 1,
+    "scenario": {
+      "version": 1,
+      "site": "harbor",
+      "action": "get_tours_state",
+      "consent": true,
+      "callers": [
+        "2e60b89",
+        "7c2644a",
+        "7d00d2b"
+      ],
+      "releases": {
+        "previous": "previous",
+        "update": "missing-field",
+        "rollback": "previous"
+      },
+      "expect": {
+        "field": "tours",
+        "minimum": 1,
+        "stateChange": false
+      }
+    },
+    "mode": "Seeded fixture",
+    "callers": [
+      "2e60b89778581302c86fd14620dbb7afb1832eee",
+      "7c2644a643f9ff324f49e7bef6d560f985208f3a",
+      "7d00d2bb923befe3646601a513a8fcd0c816bb74"
+    ],
+    "columns": [
+      "previous",
+      "update",
+      "rollback"
+    ],
+    "runs": [
+      [
+        {
+          "type": "evidence",
+          "explicit": false,
+          "receipt": "succeeded",
+          "action": "get_tours_state",
+          "fields": {
+            "tours": 4,
+            "pageFacts": 10
+          },
+          "facts": 10,
+          "tours": 4,
+          "verdict": "Pass",
+          "reason": "Verified",
+          "step": "Read tours",
+          "events": [
+            {
+              "step": "Network",
+              "ms": 312
+            },
+            {
+              "step": "Bridge",
+              "ms": 418
+            },
+            {
+              "step": "Tool registration",
+              "ms": 418
+            },
+            {
+              "step": "Read tours",
+              "ms": 506
+            }
+          ],
+          "elapsedMs": 532,
+          "at": 1798809300912,
+          "requests": [
+            {
+              "at": 1798809301075,
+              "origin": 0,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809301081,
+              "origin": 0,
+              "resource": "relaylab.network.json"
+            },
+            {
+              "at": 1798809301089,
+              "origin": 0,
+              "resource": "links.json"
+            },
+            {
+              "at": 1798809301226,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809301231,
+              "origin": 4,
+              "resource": "previous.json"
+            },
+            {
+              "at": 1798809301286,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809301389,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            }
+          ]
+        },
+        {
+          "type": "evidence",
+          "explicit": false,
+          "receipt": "succeeded",
+          "action": "get_tours_state",
+          "fields": {
+            "tours": 4,
+            "pageFacts": 10
+          },
+          "facts": 10,
+          "tours": 4,
+          "verdict": "Pass",
+          "reason": "Verified",
+          "step": "Read tours",
+          "events": [
+            {
+              "step": "Network",
+              "ms": 107
+            },
+            {
+              "step": "Bridge",
+              "ms": 185
+            },
+            {
+              "step": "Tool registration",
+              "ms": 185
+            },
+            {
+              "step": "Read tours",
+              "ms": 250
+            }
+          ],
+          "elapsedMs": 256,
+          "at": 1798809301444,
+          "requests": [
+            {
+              "at": 1798809301541,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809301545,
+              "origin": 4,
+              "resource": "previous.json"
+            },
+            {
+              "at": 1798809301586,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809301661,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            }
+          ]
+        },
+        {
+          "type": "evidence",
+          "explicit": false,
+          "receipt": "succeeded",
+          "action": "get_tours_state",
+          "fields": {
+            "tours": 4,
+            "pageFacts": 10
+          },
+          "facts": 10,
+          "tours": 4,
+          "verdict": "Pass",
+          "reason": "Verified",
+          "step": "Read tours",
+          "events": [
+            {
+              "step": "Network",
+              "ms": 68
+            },
+            {
+              "step": "Bridge",
+              "ms": 128
+            },
+            {
+              "step": "Tool registration",
+              "ms": 128
+            },
+            {
+              "step": "Read tours",
+              "ms": 186
+            }
+          ],
+          "elapsedMs": 191,
+          "at": 1798809301700,
+          "requests": [
+            {
+              "at": 1798809301759,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809301762,
+              "origin": 4,
+              "resource": "previous.json"
+            },
+            {
+              "at": 1798809301798,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809301858,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "type": "evidence",
+          "explicit": false,
+          "receipt": "succeeded",
+          "action": "get_tours_state",
+          "fields": {
+            "pageFacts": 10
+          },
+          "facts": 10,
+          "tours": 4,
+          "verdict": "Breaks",
+          "reason": "Required field absent",
+          "step": "Read tours",
+          "events": [
+            {
+              "step": "Network",
+              "ms": 59
+            },
+            {
+              "step": "Bridge",
+              "ms": 112
+            },
+            {
+              "step": "Tool registration",
+              "ms": 112
+            },
+            {
+              "step": "Read tours",
+              "ms": 168
+            }
+          ],
+          "elapsedMs": 172,
+          "at": 1798809301891,
+          "requests": [
+            {
+              "at": 1798809301941,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809301944,
+              "origin": 4,
+              "resource": "previous.json"
+            },
+            {
+              "at": 1798809301977,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809302031,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            }
+          ]
+        },
+        {
+          "type": "evidence",
+          "explicit": false,
+          "receipt": "succeeded",
+          "action": "get_tours_state",
+          "fields": {
+            "pageFacts": 10
+          },
+          "facts": 10,
+          "tours": 4,
+          "verdict": "Breaks",
+          "reason": "Required field absent",
+          "step": "Read tours",
+          "events": [
+            {
+              "step": "Network",
+              "ms": 55
+            },
+            {
+              "step": "Bridge",
+              "ms": 107
+            },
+            {
+              "step": "Tool registration",
+              "ms": 107
+            },
+            {
+              "step": "Read tours",
+              "ms": 161
+            }
+          ],
+          "elapsedMs": 165,
+          "at": 1798809302063,
+          "requests": [
+            {
+              "at": 1798809302110,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809302113,
+              "origin": 4,
+              "resource": "previous.json"
+            },
+            {
+              "at": 1798809302145,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809302197,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            }
+          ]
+        },
+        {
+          "type": "evidence",
+          "explicit": false,
+          "receipt": "succeeded",
+          "action": "get_tours_state",
+          "fields": {
+            "pageFacts": 10
+          },
+          "facts": 10,
+          "tours": 4,
+          "verdict": "Breaks",
+          "reason": "Required field absent",
+          "step": "Read tours",
+          "events": [
+            {
+              "step": "Network",
+              "ms": 57
+            },
+            {
+              "step": "Bridge",
+              "ms": 110
+            },
+            {
+              "step": "Tool registration",
+              "ms": 110
+            },
+            {
+              "step": "Read tours",
+              "ms": 165
+            }
+          ],
+          "elapsedMs": 169,
+          "at": 1798809302228,
+          "requests": [
+            {
+              "at": 1798809302277,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809302280,
+              "origin": 4,
+              "resource": "previous.json"
+            },
+            {
+              "at": 1798809302313,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809302364,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "type": "evidence",
+          "explicit": false,
+          "receipt": "succeeded",
+          "action": "get_tours_state",
+          "fields": {
+            "tours": 4,
+            "pageFacts": 10
+          },
+          "facts": 10,
+          "tours": 4,
+          "verdict": "Pass",
+          "reason": "Verified",
+          "step": "Read tours",
+          "events": [
+            {
+              "step": "Network",
+              "ms": 51
+            },
+            {
+              "step": "Bridge",
+              "ms": 105
+            },
+            {
+              "step": "Tool registration",
+              "ms": 105
+            },
+            {
+              "step": "Read tours",
+              "ms": 160
+            }
+          ],
+          "elapsedMs": 163,
+          "at": 1798809302397,
+          "requests": [
+            {
+              "at": 1798809302440,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809302443,
+              "origin": 4,
+              "resource": "previous.json"
+            },
+            {
+              "at": 1798809302475,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809302528,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            }
+          ]
+        },
+        {
+          "type": "evidence",
+          "explicit": false,
+          "receipt": "succeeded",
+          "action": "get_tours_state",
+          "fields": {
+            "tours": 4,
+            "pageFacts": 10
+          },
+          "facts": 10,
+          "tours": 4,
+          "verdict": "Pass",
+          "reason": "Verified",
+          "step": "Read tours",
+          "events": [
+            {
+              "step": "Network",
+              "ms": 59
+            },
+            {
+              "step": "Bridge",
+              "ms": 115
+            },
+            {
+              "step": "Tool registration",
+              "ms": 115
+            },
+            {
+              "step": "Read tours",
+              "ms": 170
+            }
+          ],
+          "elapsedMs": 174,
+          "at": 1798809302560,
+          "requests": [
+            {
+              "at": 1798809302612,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809302615,
+              "origin": 4,
+              "resource": "previous.json"
+            },
+            {
+              "at": 1798809302646,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809302702,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            }
+          ]
+        },
+        {
+          "type": "evidence",
+          "explicit": false,
+          "receipt": "succeeded",
+          "action": "get_tours_state",
+          "fields": {
+            "tours": 4,
+            "pageFacts": 10
+          },
+          "facts": 10,
+          "tours": 4,
+          "verdict": "Pass",
+          "reason": "Verified",
+          "step": "Read tours",
+          "events": [
+            {
+              "step": "Network",
+              "ms": 60
+            },
+            {
+              "step": "Bridge",
+              "ms": 122
+            },
+            {
+              "step": "Tool registration",
+              "ms": 122
+            },
+            {
+              "step": "Read tours",
+              "ms": 187
+            }
+          ],
+          "elapsedMs": 191,
+          "at": 1798809302734,
+          "requests": [
+            {
+              "at": 1798809302783,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809302787,
+              "origin": 4,
+              "resource": "previous.json"
+            },
+            {
+              "at": 1798809302825,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809302888,
+              "origin": 4,
+              "resource": "agent-manifest.json"
+            }
+          ]
+        }
+      ]
+    ],
+    "environment": {
+      "chrome": "159.0.8154.113",
+      "node": "v24.13.0",
+      "platform": "win32"
+    },
+    "elapsedMs": 2867,
+    "changes": [
+      {
+        "caller": "2e60b89778581302c86fd14620dbb7afb1832eee",
+        "update": "Newly broken",
+        "rollback": "Recovered",
+        "firstDifference": "Read tours"
+      },
+      {
+        "caller": "7c2644a643f9ff324f49e7bef6d560f985208f3a",
+        "update": "Newly broken",
+        "rollback": "Recovered",
+        "firstDifference": "Read tours"
+      },
+      {
+        "caller": "7d00d2bb923befe3646601a513a8fcd0c816bb74",
+        "update": "Newly broken",
+        "rollback": "Recovered",
+        "firstDifference": "Read tours"
+      }
+    ],
+    "markdown": "# RelayLab release check\n\nSeeded fixture\n\n| Caller | Previous | Update | Rollback | Change | Recovery |\n|---|---|---|---|---|---|\n| 2e60b89 | Pass | Breaks | Pass | Newly broken | Recovered |\n| 7c2644a | Pass | Breaks | Pass | Newly broken | Recovered |\n| 7d00d2b | Pass | Breaks | Pass | Newly broken | Recovered |\n\nReplay from a built checkout with `node cli.mjs replay relaylab-report.json`.",
+    "exitCode": 1
+  },
+  {
+    "version": 1,
+    "scenario": {
+      "version": 1,
+      "site": "inventory",
+      "action": "reserve_unit",
+      "consent": true,
+      "callers": [
+        "2e60b89",
+        "7c2644a",
+        "7d00d2b"
+      ],
+      "releases": {
+        "previous": "working",
+        "update": "accepted-only",
+        "rollback": "working"
+      },
+      "expect": {
+        "field": "stock",
+        "minimum": 1,
+        "stateChange": true
+      }
+    },
+    "mode": "Seeded fixture",
+    "callers": [
+      "2e60b89778581302c86fd14620dbb7afb1832eee",
+      "7c2644a643f9ff324f49e7bef6d560f985208f3a",
+      "7d00d2bb923befe3646601a513a8fcd0c816bb74"
+    ],
+    "columns": [
+      "previous",
+      "update",
+      "rollback"
+    ],
+    "runs": [
+      [
+        {
+          "receipt": "succeeded",
+          "step": "Verify stock",
+          "action": "reserve_unit",
+          "before": 4,
+          "after": 3,
+          "fields": {
+            "stock": 3
+          },
+          "verdict": "Pass",
+          "reason": "Verified",
+          "at": 1798809308191,
+          "elapsedMs": 455,
+          "requests": [
+            {
+              "at": 1798809308328,
+              "origin": 0,
+              "resource": "agent-manifest.json"
+            },
+            {
+              "at": 1798809308334,
+              "origin": 0,
+              "resource": "relaylab.network.json"
+            },
+            {
+              "at": 1798809308340,
+              "origin": 0,
+              "resource": "links.json"
+            }
+          ]
+        },
+        {
+          "receipt": "succeeded",
+          "step": "Verify stock",
+          "action": "reserve_unit",
+          "before": 4,
+          "after": 3,
+          "fields": {
+            "stock": 3
+          },
+          "verdict": "Pass",
+          "reason": "Verified",
+          "at": 1798809308646,
+          "elapsedMs": 171,
+          "requests": []
+        },
+        {
+          "receipt": "succeeded",
+          "step": "Verify stock",
+          "action": "reserve_unit",
+          "before": 4,
+          "after": 3,
+          "fields": {
+            "stock": 3
+          },
+          "verdict": "Pass",
+          "reason": "Verified",
+          "at": 1798809308817,
+          "elapsedMs": 146,
+          "requests": []
+        }
+      ],
+      [
+        {
+          "receipt": "succeeded",
+          "step": "Verify stock",
+          "action": "reserve_unit",
+          "before": 4,
+          "after": 4,
+          "fields": {
+            "stock": 3
+          },
+          "verdict": "Breaks",
+          "reason": "State transition absent",
+          "at": 1798809308963,
+          "elapsedMs": 130,
+          "requests": []
+        },
+        {
+          "receipt": "succeeded",
+          "step": "Verify stock",
+          "action": "reserve_unit",
+          "before": 4,
+          "after": 4,
+          "fields": {
+            "stock": 3
+          },
+          "verdict": "Breaks",
+          "reason": "State transition absent",
+          "at": 1798809309093,
+          "elapsedMs": 129,
+          "requests": []
+        },
+        {
+          "receipt": "succeeded",
+          "step": "Verify stock",
+          "action": "reserve_unit",
+          "before": 4,
+          "after": 4,
+          "fields": {
+            "stock": 3
+          },
+          "verdict": "Breaks",
+          "reason": "State transition absent",
+          "at": 1798809309222,
+          "elapsedMs": 127,
+          "requests": []
+        }
+      ],
+      [
+        {
+          "receipt": "succeeded",
+          "step": "Verify stock",
+          "action": "reserve_unit",
+          "before": 4,
+          "after": 3,
+          "fields": {
+            "stock": 3
+          },
+          "verdict": "Pass",
+          "reason": "Verified",
+          "at": 1798809309349,
+          "elapsedMs": 125,
+          "requests": []
+        },
+        {
+          "receipt": "succeeded",
+          "step": "Verify stock",
+          "action": "reserve_unit",
+          "before": 4,
+          "after": 3,
+          "fields": {
+            "stock": 3
+          },
+          "verdict": "Pass",
+          "reason": "Verified",
+          "at": 1798809309474,
+          "elapsedMs": 158,
+          "requests": []
+        },
+        {
+          "receipt": "succeeded",
+          "step": "Verify stock",
+          "action": "reserve_unit",
+          "before": 4,
+          "after": 3,
+          "fields": {
+            "stock": 3
+          },
+          "verdict": "Pass",
+          "reason": "Verified",
+          "at": 1798809309632,
+          "elapsedMs": 142,
+          "requests": []
+        }
+      ]
+    ],
+    "environment": {
+      "chrome": "159.0.8154.113",
+      "node": "v24.13.0",
+      "platform": "win32"
+    },
+    "elapsedMs": 2340,
+    "changes": [
+      {
+        "caller": "2e60b89778581302c86fd14620dbb7afb1832eee",
+        "update": "Newly broken",
+        "rollback": "Recovered",
+        "firstDifference": "Verify stock"
+      },
+      {
+        "caller": "7c2644a643f9ff324f49e7bef6d560f985208f3a",
+        "update": "Newly broken",
+        "rollback": "Recovered",
+        "firstDifference": "Verify stock"
+      },
+      {
+        "caller": "7d00d2bb923befe3646601a513a8fcd0c816bb74",
+        "update": "Newly broken",
+        "rollback": "Recovered",
+        "firstDifference": "Verify stock"
+      }
+    ],
+    "markdown": "# RelayLab release check\n\nSeeded fixture\n\n| Caller | Previous | Update | Rollback | Change | Recovery |\n|---|---|---|---|---|---|\n| 2e60b89 | Pass | Breaks | Pass | Newly broken | Recovered |\n| 7c2644a | Pass | Breaks | Pass | Newly broken | Recovered |\n| 7d00d2b | Pass | Breaks | Pass | Newly broken | Recovered |\n\nReplay from a built checkout with `node cli.mjs replay relaylab-report.json`.",
+    "exitCode": 1
+  }
+]

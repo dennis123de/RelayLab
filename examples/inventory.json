@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "site": "inventory",
+  "action": "reserve_unit",
+  "consent": true,
+  "callers": [
+    "2e60b89",
+    "7c2644a",
+    "7d00d2b"
+  ],
+  "releases": {
+    "previous": "working",
+    "update": "accepted-only",
+    "rollback": "working"
+  },
+  "expect": {
+    "field": "stock",
+    "minimum": 1,
+    "stateChange": true
+  }
+}

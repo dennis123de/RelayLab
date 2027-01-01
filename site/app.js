@@ -1,3 +1,4 @@
+import { bundle, changes } from "./evidence.js";
 import cfg from "./config.js";
 import { probe } from "./probe.js";
 const $ = (id) => document.getElementById(id),
@@ -24,6 +25,13 @@ function inspect(i, j, r) {
     return el;
   }
   add("b", short(i) + " / " + labels[j]);
+  add(
+    "p",
+    current
+      ? "Expected the selected tool to register."
+      : "Expected a successful read with tours and page facts.",
+  );
+  if (report) showTimeline(i, j);
   const list = add("ol", "");
   const steps = current
     ? ["Tool registration"]
@@ -51,6 +59,7 @@ function inspect(i, j, r) {
 async function run(input) {
   current = input;
   report = null;
+  $("timeline").hidden = true;
   $("title").textContent = input
     ? "Registration · " + input.action
     : "Harbor Tours";
@@ -88,6 +97,22 @@ async function run(input) {
           "aria-label",
           short(i) + " " + labels[j] + " " + r.verdict,
         );
+        btn.onkeydown = (e) => {
+          const delta = {
+            ArrowDown: [1, 0],
+            ArrowUp: [-1, 0],
+            ArrowRight: [0, 1],
+            ArrowLeft: [0, -1],
+          }[e.key];
+          if (delta) {
+            e.preventDefault();
+            const target =
+              cells[(i + delta[0] + 3) % 3][(j + delta[1] + 3) % 3]
+                .firstElementChild;
+            target?.focus();
+            target?.click();
+          }
+        };
         btn.onclick = () => inspect(i, j, r);
         cells[i][j].replaceChildren(btn);
       });
@@ -113,7 +138,7 @@ async function run(input) {
     const selected = regressions.length
       ? cfg.ids.indexOf(regressions[0])
       : Math.max(0, failed);
-    inspect(selected, 1, runs[1][selected]);
+
     report = {
       time: new Date().toISOString(),
       mode: input
@@ -127,7 +152,9 @@ async function run(input) {
       runs,
       decision,
       regressions,
+      changes: changes(runs, cfg.ids),
     };
+    inspect(selected, 1, runs[1][selected]);
     $("export").disabled = false;
     return report;
   } finally {
@@ -147,7 +174,9 @@ cells.flat().forEach((c) => (c.textContent = "—"));
 $("export").onclick = () => {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(
-    new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }),
+    new Blob([JSON.stringify(bundle(report), null, 2)], {
+      type: "application/json",
+    }),
   );
   link.download = "relaylab-report.json";
   link.click();
@@ -173,23 +202,39 @@ async function read(id) {
     throw Error("Expected a network with 1–500 uniquely named tools.");
   return data.tools;
 }
-$("before").onchange = async () => {
-  try {
-    $("agent").value =
-      (await read("before")).find((t) => Array.isArray(t.tools))?.name || "";
-  } catch {
-    $("agent").value = "";
-  }
-};
-$("after").onchange = async () => {
-  try {
-    $("action").value =
-      (await read("after")).find((t) => t.toolbox?.startsWith("website_"))
-        ?.toolbox || "";
-  } catch {
-    $("action").value = "";
-  }
-};
+function suggest(id, target, find) {
+  const field = $(target);
+  let revision = 0;
+  field.addEventListener("input", () => revision++);
+  $(id).onchange = async () => {
+    const rev = ++revision;
+    field.value = "";
+    $("error").textContent = "";
+    try {
+      const tools = await read(id);
+      if (rev === revision) field.value = find(tools) || "";
+    } catch (err) {
+      if (rev === revision)
+        $("error").textContent =
+          err instanceof SyntaxError
+            ? "Invalid JSON. Check both files."
+            : err.message;
+    }
+  };
+}
+suggest(
+  "before",
+  "agent",
+  (tools) => tools.find((t) => Array.isArray(t.tools))?.name,
+);
+suggest(
+  "after",
+  "action",
+  (tools) =>
+    tools.find(
+      (t) => typeof t.toolbox === "string" && t.toolbox.startsWith("website_"),
+    )?.toolbox,
+);
 $("upload").onsubmit = async (e) => {
   e.preventDefault();
   try {
@@ -235,3 +280,66 @@ $("upload").onsubmit = async (e) => {
         : err.message;
   }
 };
+function showTimeline(i, j) {
+  const box = $("timeline");
+  box.hidden = false;
+  box.replaceChildren();
+  const h = document.createElement("h3");
+  h.textContent =
+    short(i) +
+    " · " +
+    report.changes[i].update +
+    " / " +
+    report.changes[i].rollback;
+  box.append(h);
+  const wrap = document.createElement("div");
+  wrap.className = "rail";
+  const rows = report.runs.map((row) => row[i]);
+  const steps = current
+    ? ["Tool registration"]
+    : ["Network", "Bridge", "Tool registration", "Read tours"];
+  const table = document.createElement("table");
+  function row(labels, head = false) {
+    const tr = table.insertRow();
+    labels.forEach((label, k) => {
+      const cell = document.createElement(head || !k ? "th" : "td");
+      cell.textContent = label;
+      if (k === j + 1) cell.className = "focus";
+      tr.append(cell);
+    });
+  }
+  row(["Elapsed", ...labels], true);
+  for (const step of steps) {
+    row([
+      step,
+      ...rows.map((r) => {
+        const t = r.events?.find((x) => x.step === step);
+        return t
+          ? (r.step === step ? r.verdict : "Pass") + " · " + t.ms + " ms"
+          : "—";
+      }),
+    ]);
+  }
+  row(["Outcome", ...rows.map((r) => r.verdict + " · " + r.elapsedMs + " ms")]);
+  wrap.append(table);
+  box.append(wrap);
+  const p = document.createElement("p");
+  const change = report.changes[i].firstDifference;
+  p.textContent =
+    (change === "Unknown"
+      ? "Incomplete evidence."
+      : change
+        ? "First difference at " + change + "."
+        : "No verdict change.") +
+    " Times start at frame creation. Each row shows when a step finished.";
+  box.append(p);
+  const replay = document.createElement("button");
+  replay.id = "recheck";
+  replay.textContent = "Replay all and inspect this result";
+  replay.onclick = async () => {
+    const next = await compare();
+    inspect(i, j, next.runs[j][i]);
+    cells[i][j].firstChild.focus();
+  };
+  box.append(replay);
+}

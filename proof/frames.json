@@ -15,7 +15,7 @@
     ],
     "prior": "ffae6f28aeb936b8ed05708c0b88a411736d1f34"
   },
-  "time": "2027-01-01T12:33:59.439Z",
+  "time": "2027-01-01T13:15:29.001Z",
   "mode": "Harbor Tours read",
   "callers": [
     "2e60b89778581302c86fd14620dbb7afb1832eee",
@@ -31,100 +31,335 @@
     [
       {
         "type": "evidence",
-        "id": "5a8eb8ac-e648-40b3-b405-0d91badde480",
+        "id": "78aa9965-9a7b-4375-bbad-819549255058",
         "explicit": false,
         "receipt": "succeeded",
+        "action": "get_tours_state",
+        "fields": {
+          "tours": 4,
+          "pageFacts": 10
+        },
         "facts": 10,
         "tours": 4,
         "verdict": "Pass",
-        "step": "Read tours"
+        "reason": "Verified",
+        "step": "Read tours",
+        "events": [
+          {
+            "step": "Network",
+            "ms": 195
+          },
+          {
+            "step": "Bridge",
+            "ms": 388
+          },
+          {
+            "step": "Tool registration",
+            "ms": 388
+          },
+          {
+            "step": "Read tours",
+            "ms": 598
+          }
+        ],
+        "elapsedMs": 599
       },
       {
         "type": "evidence",
-        "id": "edceb04f-1a35-4f65-9819-9e3708645327",
+        "id": "5ed34082-5e1f-4e00-9765-5cbea31e0d5d",
         "explicit": false,
         "receipt": "succeeded",
+        "action": "get_tours_state",
+        "fields": {
+          "tours": 4,
+          "pageFacts": 10
+        },
         "facts": 10,
         "tours": 4,
         "verdict": "Pass",
-        "step": "Read tours"
+        "reason": "Verified",
+        "step": "Read tours",
+        "events": [
+          {
+            "step": "Network",
+            "ms": 184
+          },
+          {
+            "step": "Bridge",
+            "ms": 350
+          },
+          {
+            "step": "Tool registration",
+            "ms": 350
+          },
+          {
+            "step": "Read tours",
+            "ms": 548
+          }
+        ],
+        "elapsedMs": 548
       },
       {
         "type": "evidence",
-        "id": "59216ebc-3d38-4afa-9693-a5bcd5bc1f09",
+        "id": "4cdfd0c1-f07b-496e-9938-64b203906519",
         "explicit": false,
         "receipt": "succeeded",
+        "action": "get_tours_state",
+        "fields": {
+          "tours": 4,
+          "pageFacts": 10
+        },
         "facts": 10,
         "tours": 4,
         "verdict": "Pass",
-        "step": "Read tours"
+        "reason": "Verified",
+        "step": "Read tours",
+        "events": [
+          {
+            "step": "Network",
+            "ms": 200
+          },
+          {
+            "step": "Bridge",
+            "ms": 373
+          },
+          {
+            "step": "Tool registration",
+            "ms": 374
+          },
+          {
+            "step": "Read tours",
+            "ms": 577
+          }
+        ],
+        "elapsedMs": 577
       }
     ],
     [
       {
         "type": "evidence",
-        "id": "2f6f7475-f3b2-4ad4-9af3-306fc1a5c703",
+        "id": "d087f404-68e7-40a1-8fe2-8b269bf090b7",
         "explicit": true,
         "error": "Duplicate website tool: website_get_tours_state",
         "verdict": "Breaks",
-        "step": "Tool registration"
+        "step": "Tool registration",
+        "events": [
+          {
+            "step": "Network",
+            "ms": 214
+          },
+          {
+            "step": "Bridge",
+            "ms": 449
+          },
+          {
+            "step": "Tool registration",
+            "ms": 449
+          }
+        ],
+        "elapsedMs": 449
       },
       {
         "type": "evidence",
-        "id": "a83d0ca6-9557-4b85-8dd4-2d885b7b0915",
+        "id": "f1be8330-b60f-4c61-b493-2d283574dec4",
         "explicit": true,
         "receipt": "succeeded",
+        "action": "get_tours_state",
+        "fields": {
+          "tours": 4,
+          "pageFacts": 10
+        },
         "facts": 10,
         "tours": 4,
         "verdict": "Pass",
-        "step": "Read tours"
+        "reason": "Verified",
+        "step": "Read tours",
+        "events": [
+          {
+            "step": "Network",
+            "ms": 224
+          },
+          {
+            "step": "Bridge",
+            "ms": 436
+          },
+          {
+            "step": "Tool registration",
+            "ms": 436
+          },
+          {
+            "step": "Read tours",
+            "ms": 591
+          }
+        ],
+        "elapsedMs": 591
       },
       {
         "type": "evidence",
-        "id": "9a5f36c2-8031-47c0-a167-d2c3bec0200c",
+        "id": "9f44d14b-329c-489b-b555-3600925eb18a",
         "explicit": true,
         "receipt": "succeeded",
+        "action": "get_tours_state",
+        "fields": {
+          "tours": 4,
+          "pageFacts": 10
+        },
         "facts": 10,
         "tours": 4,
         "verdict": "Pass",
-        "step": "Read tours"
+        "reason": "Verified",
+        "step": "Read tours",
+        "events": [
+          {
+            "step": "Network",
+            "ms": 233
+          },
+          {
+            "step": "Bridge",
+            "ms": 455
+          },
+          {
+            "step": "Tool registration",
+            "ms": 455
+          },
+          {
+            "step": "Read tours",
+            "ms": 599
+          }
+        ],
+        "elapsedMs": 600
       }
     ],
     [
       {
         "type": "evidence",
-        "id": "3a49ca7c-3886-466d-8f27-876ae2e8ce8d",
+        "id": "d8e767aa-a67b-4a1f-87e3-00c90e158ecf",
         "explicit": false,
         "receipt": "succeeded",
+        "action": "get_tours_state",
+        "fields": {
+          "tours": 4,
+          "pageFacts": 10
+        },
         "facts": 10,
         "tours": 4,
         "verdict": "Pass",
-        "step": "Read tours"
+        "reason": "Verified",
+        "step": "Read tours",
+        "events": [
+          {
+            "step": "Network",
+            "ms": 212
+          },
+          {
+            "step": "Bridge",
+            "ms": 389
+          },
+          {
+            "step": "Tool registration",
+            "ms": 389
+          },
+          {
+            "step": "Read tours",
+            "ms": 590
+          }
+        ],
+        "elapsedMs": 590
       },
       {
         "type": "evidence",
-        "id": "c62a3794-816a-487d-b875-bd3acb051c65",
+        "id": "44f92b95-8d98-4b1e-a511-20b31e9405c8",
         "explicit": false,
         "receipt": "succeeded",
+        "action": "get_tours_state",
+        "fields": {
+          "tours": 4,
+          "pageFacts": 10
+        },
         "facts": 10,
         "tours": 4,
         "verdict": "Pass",
-        "step": "Read tours"
+        "reason": "Verified",
+        "step": "Read tours",
+        "events": [
+          {
+            "step": "Network",
+            "ms": 197
+          },
+          {
+            "step": "Bridge",
+            "ms": 413
+          },
+          {
+            "step": "Tool registration",
+            "ms": 413
+          },
+          {
+            "step": "Read tours",
+            "ms": 608
+          }
+        ],
+        "elapsedMs": 609
       },
       {
         "type": "evidence",
-        "id": "4669791d-b7d2-48f3-bb6f-33a68563abbd",
+        "id": "667a2803-4043-41c2-b6a2-b516184b0b99",
         "explicit": false,
         "receipt": "succeeded",
+        "action": "get_tours_state",
+        "fields": {
+          "tours": 4,
+          "pageFacts": 10
+        },
         "facts": 10,
         "tours": 4,
         "verdict": "Pass",
-        "step": "Read tours"
+        "reason": "Verified",
+        "step": "Read tours",
+        "events": [
+          {
+            "step": "Network",
+            "ms": 223
+          },
+          {
+            "step": "Bridge",
+            "ms": 429
+          },
+          {
+            "step": "Tool registration",
+            "ms": 429
+          },
+          {
+            "step": "Read tours",
+            "ms": 621
+          }
+        ],
+        "elapsedMs": 621
       }
     ]
   ],
   "decision": "Hold release · Regression on 2e60b89",
   "regressions": [
     "2e60b89778581302c86fd14620dbb7afb1832eee"
+  ],
+  "changes": [
+    {
+      "caller": "2e60b89778581302c86fd14620dbb7afb1832eee",
+      "update": "Newly broken",
+      "rollback": "Recovered",
+      "firstDifference": "Tool registration"
+    },
+    {
+      "caller": "7c2644a643f9ff324f49e7bef6d560f985208f3a",
+      "update": "Unchanged",
+      "rollback": "Unchanged",
+      "firstDifference": null
+    },
+    {
+      "caller": "7d00d2bb923befe3646601a513a8fcd0c816bb74",
+      "update": "Unchanged",
+      "rollback": "Unchanged",
+      "firstDifference": null
+    }
   ]
 }

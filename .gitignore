@@ -8,3 +8,4 @@ node_modules/
 
 dist/
 proof/local-check.txt
+relaylab-report.json

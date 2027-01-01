@@ -64,7 +64,19 @@ try {
   assert.equal(await p.locator(".Breaks:is(button)").count(), 1);
   assert.equal(await p.locator("button.Pass").count(), 8);
   if (live) await p.screenshot({ path: "proof/production.png" });
+  await p.locator("button.Breaks").press("ArrowRight");
+  assert.match(await p.innerText("#details"), /4 tours/);
+  await p.keyboard.press("ArrowLeft");
+  assert.match(
+    await p.innerText("#timeline"),
+    /First difference at Tool registration/,
+  );
   await wait(5000);
+  if (!record) {
+    await click("#recheck");
+    await result();
+    assert.match(await p.innerText("#details"), /Duplicate website tool/);
+  }
   await click("tr:first-child td:last-child button");
   assert.match(await p.innerText("#details"), /4 tours/);
   await wait();
@@ -86,6 +98,18 @@ try {
   const data = JSON.parse(readFileSync(await (await dl).path(), "utf8"));
   assert.deepEqual(data.regressions, [data.callers[0]]);
   assert.ok(!JSON.stringify(data).includes("instructions"));
+  assert.ok(!JSON.stringify(data).includes("website_get_tours_state"));
+  assert.match(data.markdown, /Newly broken/);
+  if (!live) {
+    const { spawnSync } = await import("node:child_process");
+    const playback = spawnSync(
+      process.execPath,
+      ["cli.mjs", "replay", await (await dl).path()],
+      { encoding: "utf8" },
+    );
+    assert.equal(playback.status, 1, playback.stderr);
+    assert.equal(JSON.parse(playback.stdout).matches, true);
+  }
   await wait(2000);
   await click("#reset");
   await result();
@@ -116,6 +140,9 @@ try {
     });
     await p.fill("#action", "website_test");
     await click(".primary");
+    await p.waitForFunction(() =>
+      document.getElementById("error").textContent.includes("Invalid JSON"),
+    );
     assert.match(await p.innerText("#error"), /Invalid JSON/);
     const file = (tools) => ({
       name: "inventory.json",

@@ -62,6 +62,7 @@ for (const [i, id] of ids.entries()) {
     dir + "/index.html",
     '<!doctype html><meta charset=utf-8><script type=module src="caller.js"></script>',
   );
+  put(dir + "/evidence.js", readFileSync("site/evidence.js"));
   put(dir + "/caller.js", readFileSync("caller.js"));
 }
 extract(current, "publisher", t);

@@ -1,6 +1,6 @@
 # RelayLab
 
-[Open the public demo](https://relaylab-d123.vercel.app/) · [Production test record](proof/production.md)
+[CLI, SDK and benchmarks](DEVELOPERS.md) · [Open the public demo](https://relaylab-d123.vercel.app/) · [Production test record](proof/production.md)
 
 **Know which callers your update will leave behind.**
 
@@ -63,7 +63,7 @@ These are three official revisions and one controlled read from the [Cognizant A
 
 ## Check your own releases
 
-Choose **Import releases**, select two Agentic Web network JSON files, then confirm the shared agent name and expected website tool. Use **How it works** to download a sample pair. Select any matrix cell to inspect each stage. **Export JSON** saves the decision, caller SHAs, projected tool names and per-run evidence. Review names before sharing.
+Choose **Import releases**, select two Agentic Web network JSON files, then confirm the shared agent name and expected website tool. Use **How it works** to download a sample pair. Select any matrix cell to inspect each stage. **Export JSON** saves the decision, caller SHAs, aliased tool names and per-run evidence. Review names before sharing.
 
 The imported check runs the selected agent's website tool references and website toolbox definitions through the three official registries. It supplies one simulated, allowed bridge action. Partner URLs, prompts, secrets, non-website tools and executable implementations are outside the projection. No uploaded action runs. A pass here establishes registration under those assumptions. The live Harbor Tours demo separately verifies a read. A regression requires a passing baseline and a broken update on the same caller.
 
@@ -83,4 +83,5 @@ docker compose up -d
 ```
 
 Keep the generated dist directory paired with its domain. Run local builds in a different checkout. Caddy serves only the five static directories. Check TLS, then run the demo and official public conformance check before sharing the URL. A local scripted pass does not validate DNS, live model credentials or public conformance.
+
 

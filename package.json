@@ -1,8 +1,10 @@
 {
   "devDependencies": {
     "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "ajv": "^8.21.0",
     "playwright-core": "^1.66.1",
-    "prettier": "^3.10.3"
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
   },
   "type": "module",
   "scripts": {
@@ -11,6 +13,7 @@
     "test": "node test.mjs",
     "check": "node check.mjs",
     "workflow": "node workflow.mjs",
-    "record": "node workflow.mjs --record"
+    "record": "node workflow.mjs --record",
+    "verify": "tsc --noEmit --strict sdk/index.ts && node verify.mjs"
   }
 }

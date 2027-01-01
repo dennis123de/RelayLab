@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "site": "harbor",
+  "action": "get_tours_state",
+  "consent": true,
+  "callers": [
+    "2e60b89",
+    "7c2644a",
+    "7d00d2b"
+  ],
+  "releases": {
+    "previous": "previous",
+    "update": "missing-field",
+    "rollback": "previous"
+  },
+  "expect": {
+    "field": "tours",
+    "minimum": 1,
+    "stateChange": false
+  }
+}

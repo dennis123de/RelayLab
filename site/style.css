@@ -411,3 +411,23 @@ h2 {
 .head > div {
   min-width: 0;
 }
+#timeline {
+  margin-top: 18px;
+}
+.rail {
+  overflow: auto;
+}
+.rail table {
+  min-width: 580px;
+}
+.rail .focus {
+  background: #66ebed13;
+  color: #8df8eb;
+}
+.rail td,
+.rail th {
+  padding: 10px 5px;
+}
+#timeline p {
+  margin: 14px 0;
+}

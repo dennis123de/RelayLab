@@ -1,0 +1,110 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "site": {
+      "enum": [
+        "harbor",
+        "inventory"
+      ]
+    },
+    "action": {
+      "enum": [
+        "get_tours_state",
+        "reserve_unit"
+      ]
+    },
+    "consent": {
+      "type": "boolean"
+    },
+    "callers": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "2e60b89",
+          "7c2644a",
+          "7d00d2b"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "releases": {
+      "type": "object",
+      "properties": {
+        "previous": {
+          "enum": [
+            "previous",
+            "rebuilt",
+            "missing-field",
+            "accepted-only",
+            "working"
+          ]
+        },
+        "update": {
+          "enum": [
+            "previous",
+            "rebuilt",
+            "missing-field",
+            "accepted-only",
+            "working"
+          ]
+        },
+        "rollback": {
+          "enum": [
+            "previous",
+            "rebuilt",
+            "missing-field",
+            "accepted-only",
+            "working"
+          ]
+        }
+      },
+      "required": [
+        "previous",
+        "update",
+        "rollback"
+      ],
+      "additionalProperties": false
+    },
+    "expect": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "enum": [
+            "tours",
+            "pageFacts",
+            "stock"
+          ]
+        },
+        "minimum": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "stateChange": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "field",
+        "minimum",
+        "stateChange"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "site",
+    "action",
+    "consent",
+    "callers",
+    "releases",
+    "expect"
+  ],
+  "additionalProperties": false
+}
