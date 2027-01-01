@@ -1,0 +1,181 @@
+{
+  "mode": "Official scripted router C9, synthetic data",
+  "firstDifference": {
+    "eventIndex": 1,
+    "at": 1798810670872,
+    "previousDecision": "website_get_tours_state",
+    "currentDecision": "respond",
+    "duplicate": true
+  },
+  "cases": {
+    "baseline": {
+      "timing": {
+        "started": 1798810685784,
+        "sentAt": 1798810687372,
+        "consentShownAt": 1798810688065,
+        "consentAnsweredAt": 1798810688073,
+        "endedAt": 1798810689460
+      },
+      "consent": "allow",
+      "events": [
+        {
+          "at": 1798810688033,
+          "role": "caller",
+          "decision": "marrow_point_harbor_tours",
+          "duplicate": false
+        },
+        {
+          "at": 1798810688623,
+          "role": "partner",
+          "decision": "website_get_tours_state",
+          "duplicate": false
+        },
+        {
+          "at": 1798810689096,
+          "role": "partner",
+          "decision": "respond",
+          "receipt": {
+            "action": "get_tours_state",
+            "receipt": "succeeded",
+            "fields": {
+              "pageFacts": 10
+            }
+          },
+          "duplicate": false
+        },
+        {
+          "at": 1798810689423,
+          "role": "caller",
+          "decision": "respond",
+          "duplicate": false
+        }
+      ],
+      "traceStatus": "ok",
+      "final": "success reported",
+      "verdict": "Pass",
+      "reason": "Verified"
+    },
+    "broken": {
+      "timing": {
+        "started": 1798810665571,
+        "sentAt": 1798810668433,
+        "consentShownAt": 1798810669188,
+        "consentAnsweredAt": 1798810669209,
+        "endedAt": 1798810670907
+      },
+      "consent": "allow",
+      "events": [
+        {
+          "at": 1798810669102,
+          "role": "caller",
+          "decision": "marrow_point_harbor_tours",
+          "duplicate": false
+        },
+        {
+          "at": 1798810670872,
+          "role": "caller",
+          "decision": "respond",
+          "duplicate": true
+        }
+      ],
+      "traceStatus": "ok",
+      "final": "duplicate tool reported",
+      "verdict": "Breaks",
+      "reason": "Duplicate website tool"
+    },
+    "fixed": {
+      "timing": {
+        "started": 1798810675455,
+        "sentAt": 1798810677828,
+        "consentShownAt": 1798810678536,
+        "consentAnsweredAt": 1798810678551,
+        "endedAt": 1798810680200
+      },
+      "consent": "allow",
+      "events": [
+        {
+          "at": 1798810678489,
+          "role": "caller",
+          "decision": "marrow_point_harbor_tours",
+          "duplicate": false
+        },
+        {
+          "at": 1798810679280,
+          "role": "partner",
+          "decision": "website_get_tours_state",
+          "duplicate": false
+        },
+        {
+          "at": 1798810679849,
+          "role": "partner",
+          "decision": "respond",
+          "receipt": {
+            "action": "get_tours_state",
+            "receipt": "succeeded",
+            "fields": {
+              "pageFacts": 10
+            }
+          },
+          "duplicate": false
+        },
+        {
+          "at": 1798810680177,
+          "role": "caller",
+          "decision": "respond",
+          "duplicate": false
+        }
+      ],
+      "traceStatus": "ok",
+      "final": "success reported",
+      "verdict": "Pass",
+      "reason": "Verified"
+    },
+    "control": {
+      "timing": {
+        "started": 1798810691191,
+        "sentAt": 1798810692831,
+        "consentShownAt": 1798810693507,
+        "consentAnsweredAt": 1798810693515,
+        "endedAt": 1798810694836
+      },
+      "consent": "allow",
+      "events": [
+        {
+          "at": 1798810693470,
+          "role": "caller",
+          "decision": "marrow_point_harbor_tours",
+          "duplicate": false
+        },
+        {
+          "at": 1798810694003,
+          "role": "partner",
+          "decision": "website_get_tours_state",
+          "duplicate": false
+        },
+        {
+          "at": 1798810694457,
+          "role": "partner",
+          "decision": "respond",
+          "receipt": {
+            "action": "get_tours_state",
+            "receipt": "succeeded",
+            "fields": {
+              "pageFacts": 10
+            }
+          },
+          "duplicate": false
+        },
+        {
+          "at": 1798810694783,
+          "role": "caller",
+          "decision": "respond",
+          "duplicate": false
+        }
+      ],
+      "traceStatus": "ok",
+      "final": "success reported",
+      "verdict": "Pass",
+      "reason": "Verified"
+    }
+  }
+}

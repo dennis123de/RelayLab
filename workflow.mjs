@@ -39,13 +39,17 @@ try {
       if (req.url().startsWith("https://relaylab-tours-d123.vercel.app/"))
         partners++;
     });
-    const invoke = () =>
-      p.evaluate(async () => {
+    const invoke = (name = "compare_releases") =>
+      p.evaluate(async (name) => {
         const { registerActions } = await import("/site-actions.js");
         let entry;
-        registerActions({ register: (a) => (entry = a) });
+        registerActions({
+          register: (a) => {
+            if (a.name === name) entry = a;
+          },
+        });
         return entry.execute();
-      });
+      }, name);
     assert.equal((await invoke()).status, "permission_required");
     assert.equal(partners, 0);
     await p.check("#consent");
@@ -54,6 +58,9 @@ try {
       8,
     );
     assert.ok(partners > 0);
+    const seen = partners;
+    assert.equal((await invoke("release_evidence")).regressions.length, 1);
+    assert.equal(partners, seen);
     assert.equal((await invoke()).status, "permission_required");
     await p.evaluate(() => scrollTo(0, 0));
     console.log("One-use consent passed");
@@ -180,15 +187,21 @@ try {
     );
     await click("#reset");
     await result();
-    await p.route(
-      live
-        ? "https://relaylab-r1-d123.vercel.app/**"
-        : "http://localhost:4401/**",
-      (r) => r.abort(),
-    );
+    await p.evaluate(async () => {
+      const { default: cfg } = await import("/config.js");
+      const policy = document.createElement("meta");
+      policy.httpEquiv = "Content-Security-Policy";
+      policy.content = "frame-src " + cfg.origins.slice(2, 4).join(" ");
+      document.head.append(policy);
+    });
     await click("#go");
     await result();
     assert.equal(await p.locator("button.Inconclusive").count(), 3);
+    assert.equal(
+      await p.locator("#matrix tr:first-child button.Inconclusive").count(),
+      3,
+    );
+    assert.equal(await p.locator("button.Pass").count(), 6);
     assert.match(await p.innerText("#status"), /Review required/);
   }
   assert.deepEqual(errors, []);

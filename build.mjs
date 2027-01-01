@@ -118,7 +118,7 @@ manifest.agent_mcp.front_man = front;
 manifest.linking.exports = [
   { network: name, front_man: front, aliases: [name, front], url: name },
 ];
-manifest.actions.agentTools = ["compare_releases"];
+manifest.actions.agentTools = ["compare_releases", "release_evidence"];
 json("agent-manifest.json", manifest);
 json("agent-mcp.json", manifest.agent_mcp);
 json("links.json", { version: 1, networks: { relaylab: {} } });
@@ -134,8 +134,11 @@ agent.name = front;
 agent.function.description = description;
 agent.instructions =
   "You are the RelayLab release guide. Use website_compare_releases before reporting any result. Compare the original network, rebuild and publisher rollback. Identify callers by commit. Report incomplete probes as unknown. Never claim a live customer or general compatibility. This demo only reads synthetic tour data. {cruse_rules}";
-agent.tools = ["website_compare_releases"];
-network.tools = [agent, { name: agent.tools[0], toolbox: agent.tools[0] }];
+agent.tools = ["website_compare_releases", "website_release_evidence"];
+network.tools = [
+  agent,
+  ...agent.tools.map((name) => ({ name, toolbox: name })),
+];
 json("relaylab.network.json", network);
 for (const f of ["bridge/action-bridge.html", "bridge/agent-manifest.json"]) {
   mkdirSync("dist/site/bridge", { recursive: true });
@@ -159,3 +162,55 @@ for (const d of ["site", "publisher", "caller0", "caller1", "caller2"]) {
 
 put("site/previous.json", read("publisher/previous.json"));
 put("site/update.json", read("publisher/" + net));
+
+// Preload static module dependencies in parallel without rewriting the official sources.
+function preload(dir, html, entries) {
+  const seen = new Set();
+  function visit(file) {
+    if (seen.has(file) || !existsSync("dist/" + dir + "/" + file)) return;
+    seen.add(file);
+    const source = read(dir + "/" + file);
+    for (const [, ref] of source.matchAll(
+      /(?:from\s*|import\s*)["'](\.{1,2}\/[^"']+\.js)["']/g,
+    )) {
+      visit(new URL(ref, "https://fixture.invalid/" + file).pathname.slice(1));
+    }
+  }
+  entries.forEach(visit);
+  const tags = [...seen]
+    .map((file) => '<link rel="modulepreload" href="/' + file + '">')
+    .join("\n");
+  put(
+    dir + "/" + html,
+    read(dir + "/" + html).replace(
+      /<meta charset=[^>]+>/i,
+      (tag) => tag + "\n" + tags,
+    ),
+  );
+}
+import { buildSync } from "esbuild";
+buildSync({
+  entryPoints: ["dist/site/runtime/index.js"],
+  bundle: true,
+  format: "esm",
+  platform: "browser",
+  target: "es2022",
+  external: ["./generated/agent-runner.bundle.js"],
+  outfile: "dist/site/runtime/relaylab.js",
+  legalComments: "inline",
+});
+put(
+  "site/site.js",
+  read("site/site.js").replace("./runtime/index.js", "./runtime/relaylab.js"),
+);
+put(
+  "site/CHANGES.txt",
+  read("site/CHANGES.txt") +
+    " The browser guide bundles the original runtime modules as ESM. HTML includes preload hints.",
+);
+preload("site", "index.html", ["site.js", "runtime/relaylab.js", "app.js"]);
+for (let i = 0; i < 3; i++) preload("caller" + i, "index.html", ["caller.js"]);
+preload("publisher", "bridge/action-bridge.html", [
+  "runtime/action-bridge.js",
+  "bridge/bridge-actions.js",
+]);

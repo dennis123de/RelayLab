@@ -19,3 +19,17 @@ https://relaylab-d123.vercel.app,https://relaylab-r1-d123.vercel.app,https://rel
 Deploy each dist subdirectory separately to the matching project with no framework. Allow cross-origin reads of public files. The site uses no-store and fixture JavaScript uses a five-minute cache. The tour bridge accepts the three fixed caller origins and exposes a synthetic read. Each frame times out after 18 seconds. Unknown results are not verified regressions.
 
 Before judging, run the public suite and check the five Vercel projects for deployment errors and usage limits. No continuous monitor is configured. For an outage, check the failing origin and CORS headers, restore its last known good production deployment in Vercel, allow five minutes for caches, and rerun the suite in a fresh profile. Keep all five aliases stable.
+
+## Public verification after the SDK release
+
+The app and the publisher are the two sites with agent networks. The other three origins are isolated caller frames with no public network. Check those as callers using the partner checker, not as standalone chat sites.
+
+- [RelayLab, scripted site check](stage1-public.txt)
+- [Publisher, scripted site check](stage1-publisher.txt)
+- [RelayLab and all three publisher callers, official partner checks](partner-checks.txt)
+
+The publisher's unmodified example network references local example peers. They are unused by this test. The checker could not confirm a reservation action. The demo bridge registers only a read. Do not infer successful writes. On the app, the page driver sometimes missed the AI controls during loading, including a P1 failure while other browser tests were running. The separate final scripted run passed. No live paid provider call was performed.
+
+In the one-use consent test the initial denied call made no publisher request. After the grant the action returned eight passes and one regression. Fetching completed evidence did not trigger another read. A second comparison required permission again. The public browser test also covers navigation with arrow keys, cell replay, invalid JSON, anonymous exports, a custom stock projection, narrow layouts and the blocked-origin case. The outage test denies the first caller in Chrome's frame policy, so it does not disable caching for the healthy callers.
+
+The release check does not open an arbitrary site. It uses five fixed origins, three concurrent probes per stage, one comparison at a time, a 1.2-second minimum start interval per tab, an 18-second frame deadline, two 1 MB input limits and at most 500 tools per file. Names are replaced by consistent aliases before projection. These bounds protect one browser session. They do not constitute shared server rate limiting.

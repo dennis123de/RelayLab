@@ -6,7 +6,8 @@ assert.ok(Number(process.versions.node.split(".")[0]) >= 22, "Install Node 24");
 const run = (cmd, args) => execFileSync(cmd, args, { stdio: "inherit" });
 if (
   !existsSync("node_modules/playwright-core") ||
-  !existsSync("node_modules/ajv")
+  !existsSync("node_modules/ajv") ||
+  !existsSync("node_modules/esbuild")
 ) {
   if (process.platform === "win32") run("cmd.exe", ["/d", "/c", "npm ci"]);
   else run("npm", ["ci"]);

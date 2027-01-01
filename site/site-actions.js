@@ -1,5 +1,17 @@
-import { compare } from "./app.js";
+import { compare, latestDemo } from "./app.js";
 export function registerActions(actions) {
+  actions.register({
+    name: "release_evidence",
+    effect: "read",
+    description:
+      "Retrieve the last completed Harbor Tours demo evidence without contacting the publisher.",
+    inputSchema: {
+      type: "object",
+      properties: {},
+      additionalProperties: false,
+    },
+    execute: () => latestDemo(),
+  });
   actions.register({
     name: "compare_releases",
     effect: "read",

@@ -1,0 +1,39 @@
+Partner network: https://relaylab-d123.vercel.app/relaylab
+Caller origin: https://relaylab-r1-d123.vercel.app
+Read: https://relaylab-d123.vercel.app/agent-manifest.json (200)
+Read: https://relaylab-d123.vercel.app/relaylab.network.json (200)
+Read: https://relaylab-d123.vercel.app/links.json (200)
+Read: https://relaylab-d123.vercel.app/bridge/action-bridge.html (200)
+Read: https://relaylab-d123.vercel.app/runtime/action-bridge.js (200)
+Read: https://relaylab-d123.vercel.app/bridge/agent-manifest.json (200)
+OK: https://relaylab-d123.vercel.app/relaylab can be called from https://relaylab-r1-d123.vercel.app.
+Partner network: https://relaylab-tours-d123.vercel.app/marrow_point_harbor_tours
+Caller origin: https://relaylab-r1-d123.vercel.app
+Read: https://relaylab-tours-d123.vercel.app/agent-manifest.json (200)
+Read: https://relaylab-tours-d123.vercel.app/marrow_point_harbor_tours.network.json (200)
+Read: https://relaylab-tours-d123.vercel.app/links.json (200)
+Read: https://relaylab-tours-d123.vercel.app/bridge/action-bridge.html (200)
+Read: https://relaylab-tours-d123.vercel.app/runtime/action-bridge.js (200)
+Read: https://relaylab-tours-d123.vercel.app/bridge/agent-manifest.json (200)
+Read: https://relaylab-tours-d123.vercel.app/bridge/bridge-actions.js (200)
+OK: https://relaylab-tours-d123.vercel.app/marrow_point_harbor_tours can be called from https://relaylab-r1-d123.vercel.app.
+Partner network: https://relaylab-tours-d123.vercel.app/marrow_point_harbor_tours
+Caller origin: https://relaylab-r2-d123.vercel.app
+Read: https://relaylab-tours-d123.vercel.app/agent-manifest.json (200)
+Read: https://relaylab-tours-d123.vercel.app/marrow_point_harbor_tours.network.json (200)
+Read: https://relaylab-tours-d123.vercel.app/links.json (200)
+Read: https://relaylab-tours-d123.vercel.app/bridge/action-bridge.html (200)
+Read: https://relaylab-tours-d123.vercel.app/runtime/action-bridge.js (200)
+Read: https://relaylab-tours-d123.vercel.app/bridge/agent-manifest.json (200)
+Read: https://relaylab-tours-d123.vercel.app/bridge/bridge-actions.js (200)
+OK: https://relaylab-tours-d123.vercel.app/marrow_point_harbor_tours can be called from https://relaylab-r2-d123.vercel.app.
+Partner network: https://relaylab-tours-d123.vercel.app/marrow_point_harbor_tours
+Caller origin: https://relaylab-r3-d123.vercel.app
+Read: https://relaylab-tours-d123.vercel.app/agent-manifest.json (200)
+Read: https://relaylab-tours-d123.vercel.app/marrow_point_harbor_tours.network.json (200)
+Read: https://relaylab-tours-d123.vercel.app/links.json (200)
+Read: https://relaylab-tours-d123.vercel.app/bridge/action-bridge.html (200)
+Read: https://relaylab-tours-d123.vercel.app/runtime/action-bridge.js (200)
+Read: https://relaylab-tours-d123.vercel.app/bridge/agent-manifest.json (200)
+Read: https://relaylab-tours-d123.vercel.app/bridge/bridge-actions.js (200)
+OK: https://relaylab-tours-d123.vercel.app/marrow_point_harbor_tours can be called from https://relaylab-r3-d123.vercel.app.

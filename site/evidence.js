@@ -71,6 +71,22 @@ export function summary(data) {
   ].join("\n");
 }
 // Do not serialize raw messages, browser events, paths or identifiers from imports.
+export function aliases(files) {
+  const names = new Map();
+  function alias(n) {
+    if (!names.has(n)) names.set(n, "website_action_" + names.size);
+    return names.get(n);
+  }
+  return files.map((f) => ({
+    action: alias(f.action),
+    refs: f.refs.map(alias),
+    defs: f.defs.map((d) => ({
+      name: alias(d.name),
+      toolbox: alias(d.toolbox),
+    })),
+  }));
+}
+
 export function bundle(report) {
   const { callers, columns, mode, time } = report;
   const safe = {
@@ -113,19 +129,7 @@ export function bundle(report) {
     ),
   };
   if (report.inputs) {
-    const names = new Map();
-    function alias(n) {
-      if (!names.has(n)) names.set(n, "website_action_" + names.size);
-      return names.get(n);
-    }
-    safe.inputs = report.inputs.map((f) => ({
-      action: alias(f.action),
-      refs: f.refs.map(alias),
-      defs: f.defs.map((d) => ({
-        name: alias(d.name),
-        toolbox: alias(d.toolbox),
-      })),
-    }));
+    safe.inputs = aliases(report.inputs);
   }
   safe.changes = changes(safe.runs, callers);
   safe.regressions = safe.changes

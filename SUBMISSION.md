@@ -2,6 +2,8 @@
 
 **Know which callers your update will leave behind.**
 
+[Open RelayLab](https://relaylab-d123.vercel.app/) · [Desktop screenshot](proof/production.png) · [Phone screenshot](proof/mobile-public.png)
+
 ### Inspiration
 
 A website can update its network and keep working in its own browser while breaking a partner's older runtime. Cognizant's [issue #245](https://github.com/cognizant-ai-labs/agentic-web/issues/245) gave us a concrete failure we could reproduce.
@@ -20,6 +22,10 @@ Five origins separate the UI, three caller runtimes and publisher. Fresh frames 
 
 Different ports separated JavaScript origins but shared cookies. The official checker caught a test key crossing that boundary. We moved the site and fixtures to separate hosts and rechecked. The browser suite also blocks one caller to verify that a missing response remains unknown.
 
+### What we verified
+
+We compared three releases across three pinned runtimes for each of three controlled scenarios. All 27 verdicts matched the fixture expectations. One scenario reproduces the historical duplicate tool defect. Two deliberately seeded examples demonstrate a missing field and an accepted action with no corresponding change in stock. We also replayed a synthetic browser conversation using the official scripted router.
+
 ### Limits and next steps
 
 Our sample has three runtime revisions and one live fixture read. It doesn't measure deployment prevalence. Imported checks establish registration only. Next we want to validate with an independent publisher and add consent-based action checks.
@@ -30,4 +36,4 @@ Our sample has three runtime revisions and one live fixture read. It doesn't mea
 
 ### Before submitting
 
-Deploy and verify the public URLs, test a live model with an authorized key, invite an independent developer to try a release, record your own explanation and check the current event requirements. Include the upstream attribution and describe the team's work accurately.
+Recheck the live demo before judging. Obtain an independent trial and record an entrant explaining the browser demo in under two minutes. Publish that video on YouTube and provide the link with screenshots. See [official rules](https://cognizant-agenticweb.devpost.com/rules). Include the upstream attribution and describe the team's work accurately.

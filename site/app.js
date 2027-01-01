@@ -1,4 +1,4 @@
-import { bundle, changes } from "./evidence.js";
+import { aliases, bundle, changes } from "./evidence.js";
 import cfg from "./config.js";
 import { probe } from "./probe.js";
 const $ = (id) => document.getElementById(id),
@@ -10,6 +10,7 @@ const cells = cfg.ids.map((id, i) => {
   row.insertCell().textContent = short(i);
   return labels.map(() => row.insertCell());
 });
+let lastRun = 0;
 let pending,
   current = null,
   report;
@@ -45,7 +46,9 @@ function inspect(i, j, r) {
     });
   add(
     "p",
-    r.error ||
+    (current && r.error?.startsWith("Duplicate website tool:")
+      ? "Duplicate website tool: " + current.action
+      : r.error) ||
       (current
         ? "Expected tool registered. No action executed."
         : r.receipt + " · " + r.tours + " tours · " + r.facts + " page facts"),
@@ -71,6 +74,9 @@ async function run(input) {
     : "Checking the Harbor Tours bridge…";
   cells.flat().forEach((c) => (c.textContent = "—"));
   document.body.classList.add("busy");
+  const wait = 1200 - (Date.now() - lastRun);
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  lastRun = Date.now();
   const runs = [];
   try {
     for (let j = 0; j < 3; j++) {
@@ -162,6 +168,9 @@ async function run(input) {
     for (const id of ["go", "import", "reset"]) $(id).disabled = false;
     $("go").textContent = "↻  Replay comparison";
   }
+}
+export function latestDemo() {
+  return report && !current ? bundle(report) : { status: "no_completed_demo" };
 }
 export function compare(input = current) {
   if (pending && input !== current)
@@ -272,7 +281,7 @@ $("upload").onsubmit = async (e) => {
       }),
     );
     dialog.close();
-    await compare({ agent, action, files });
+    await compare({ agent, action, files: aliases(files) });
   } catch (err) {
     $("error").textContent =
       err instanceof SyntaxError
