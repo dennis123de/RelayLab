@@ -16,8 +16,11 @@ jobs:
           node-version: 24
       - run: node reproduce.mjs
       - run: npm run verify
+      - run: node autofix/e2e.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: verified-${{ matrix.os }}
-          path: dist/benchmarks.json
+          path: |
+            dist/benchmarks.json
+            dist/autofix-e2e.json
           if-no-files-found: error
