@@ -118,7 +118,9 @@ try {
   await p.setInputFiles("#before", "dist/site/previous.json");
   await p.setInputFiles("#after", "dist/site/update.json");
   await p.waitForFunction(
-    () => document.querySelector("#action").value === "website_get_tours_state",
+    () =>
+      document.querySelector("#agent").value === "harbor_tours_assistant" &&
+      document.querySelector("#action").value === "website_get_tours_state",
   );
   await p.click(".primary");
   await p.waitForSelector("dialog", { state: "hidden" });
@@ -153,8 +155,12 @@ try {
   await p.click("#import");
   await p.setInputFiles("#before", jsonFile("prev.json", synthPrev));
   await p.setInputFiles("#after", jsonFile("update.json", synthUpdate));
-  await p.fill("#agent", "shop_assistant");
-  await p.fill("#action", "website_read_catalog");
+  // Wait for async suggest() onchange handlers to populate both fields before submitting
+  await p.waitForFunction(
+    () =>
+      document.querySelector("#agent").value === "shop_assistant" &&
+      document.querySelector("#action").value === "website_read_catalog",
+  );
   await p.click(".primary");
   await p.waitForSelector("dialog", { state: "hidden" });
   await p.waitForSelector("#review-repair");
@@ -303,7 +309,11 @@ try {
     "#after",
     jsonFile("candidate.json", JSON.parse(privBundle.candidate.content)),
   );
-  await p.fill("#agent", "shop_assistant");
+  // Wait for #before suggest() to populate #agent and #after suggest() to settle before filling #action
+  await p.waitForFunction(
+    () => document.querySelector("#agent").value === "shop_assistant",
+  );
+  await p.waitForTimeout(150);
   await p.fill("#action", "website_read_catalog");
   await p.click(".primary");
   await p.waitForSelector("dialog", { state: "hidden" });
